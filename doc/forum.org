@@ -930,3 +930,65 @@ The Globe files on =mvp= not yet regenerated still carry the 2025
 migration's =<l n>= and are not described by this entry. The DraCor
 editions keep their own encoding (=@n= and =xml:id="ftln-NNNN"= on
 =<l>= and =<lb>=).
+
+** Regenerate canonical-engLit from the P4 sources
+:PROPERTIES:
+:CUSTOM_ID: process/regenerate-from-p4
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-18
+:DISPOSITION: adopt
+:END:
+The Globe and Schmidt were each regenerated from the P4 in
+=Renaissance/= after their 2024/25 P5 conversions proved worse than
+their sources. The other texts in =data/= come from the same
+conversion: one-off scripts per text (=src/convert_*.xsl=), with no
+check that the words came through intact. Two checks on
+2026-12-18 found the same kind of damage:
+- *Onions:* in at least 212 entries the conversion that wrapped
+  quotations and citations in =<cit>= repeated runs of citations,
+  each run one shorter than the last, and dropped the punctuation
+  between them (/deep-/: /deep-sore/ appears six times in the P5,
+  once in the P4). The P5 has 33,292 =<bibl>= against the P4's 31,503.
+- *Dyce:* the P5 kept the words but dropped every =entryFree/@key=
+  (6,124), every =bibl/@n= (12,117, of which about 8,000 are full
+  act.scene.line references) and every =<reg>= (320).
+
+The P5 files add little that MVP needs: none of the non-Shakespeare
+texts has =citeStructure= or =body/@xml:base=, most use EpiDoc or
+retired local schemas, and Holinshed and Hakluyt have no CTS metadata.
+They were never published or used.
+
+*** Decision
+[2026-12-18] Cliff: the P5 texts were never published or used, so
+there is no reason to repair them. With LLMs it is easier and more
+accurate to start again from the P4 sources. Every remaining text in
+=data/= is regenerated from its P4, as the Globe and Schmidt were.
+
+Carried over from the P5 era, because they are decisions, not
+conversion output: the CTS identifiers settled with Alison
+(=#citations/cts-urns-and-citation-families=), the =__cts__.xml= files,
+the directory layout, and the schema assignments in =AGENTS.md=.
+
+How the regeneration is done:
+- One converter per kind of text (lexicon, prose, verse, drama) in
+  =corpus-tools=, not one per work. Each emits =citeStructure=, the CTS
+  base URN in =body/@xml:base=, CTS metadata and a =perseus-schemas=
+  PI, and validates with jing.
+- Every output reproduces the P4's words exactly; a change to the text
+  is a listed correction, never a silent one (the coverage check from
+  =schmidt-lexicon-workshop=).
+- Each regenerated file comes with a report of its differences from the
+  P5 it replaces, so that any deliberate P5 correction can be carried
+  over.
+- Verification is proportional to use. The reference works the
+  Hypervariorum cites (Dyce, Onions, Abbott) get their Shakespeare
+  citations checked against the Globe; the rest get the word check and
+  validation.
+- The P4 is the best witness, not a perfect one (Schmidt's citation
+  damage was already in it). For the reference works the printed
+  edition is the final authority.
+- The P5 files stay on =mvp= until each is replaced, since MVP builds
+  from that branch; how the build treats them is to be settled with
+  Charles. When the last is replaced, they are tagged and removed.
+
+Dyce is the pilot: =p4/dyce-pilot= in =agenda.org=.

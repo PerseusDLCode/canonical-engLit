@@ -108,6 +108,53 @@ the same nested layout is separate, later work, not done here.
 
 * Phase 1: Corpus repair (canonical-engLit/mvp branch)
 
+* TODO Dyce pilot: regenerate the glossary from the P4
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-pilot
+:ASSIGNEES: Claude Code
+:SOURCE: chat/2026-12-18
+:DEPENDS: process/regenerate-from-p4
+:END:
+Read [[file:forum.org::#process/regenerate-from-p4][#process/regenerate-from-p4]] first. Dyce is the first text
+regenerated from its P4 under that decision, and the pilot for a
+lexicon converter that Onions will reuse.
+
+*Input:* =Renaissance/Dyce/copyright/dyce.xml= (read-only). TEI P4 with
+the Perseus dictionary DTD; do not load the DTD; resolve the entities it
+uses (=&responsibility;=, =&Perseus.publish;= and any others) and list
+them. 6,124 =<entryFree>= with =@key= in 25 alpha =<div1>=; 14,389
+=<bibl>=, 12,117 of them with =@n=; 874 =<pb>=; 320 =<reg>=.
+
+*Output:* =data/dyce/glossary/dyce.glossary.perseus-eng1.xml=, replacing
+=glossary.xml= (same CTS URN, =urn:cts:engLit:dyce.glossary.perseus-eng1=;
+keep the existing =__cts__.xml= files). The converter goes in
+=corpus-tools=, written for lexica in general, not for Dyce alone.
+
+*In scope:*
+1. TEI P5 valid against =perseus_lexical.rng= (raw-GitHub-URL PI), with
+   the CTS base URN in =body/@xml:base= and a =citeStructure= citing
+   alpha division and entry. Entry =@xml:id= from the P4 =@key=.
+2. Keep everything the P4 carries: =@key=, =bibl/@n=, =<pb>=, =<reg>=
+   (with =@orig=), =<cit>=, =<quote>=, =<mentioned>=, =<lb>=.
+3. *Word check:* the text of every entry equals the P4's, character for
+   character after whitespace normalization; report every exception.
+4. *Difference report* against =data/dyce/glossary/glossary.xml= (the
+   P5 being replaced): counts by element and attribute, and any textual
+   difference, classified as conversion damage, deliberate correction
+   or structural change. Carry nothing over without listing it.
+
+*Out of scope:* turning =<bibl>= into =<ref @target>= (citation linking
+is a later task); repairing incomplete =@n= values (=n="shak. tgv
+1.2"= on a printed =i. 2. 53=); senses and =gramGrp=; Lex-0. Whether the
+glossaries follow Schmidt into Lex-0 waits on Schmidt's integration test
+with Charles.
+
+*Done when:* the file validates with no jing errors; the word check
+passes or lists every exception; the difference report is in
+=doc/=; =@key=, =bibl/@n=, =<pb>= and =<reg>= counts equal the P4's;
+=perseus-cts= resolves every entry URN. Commit on a topic branch from
+=mvp=; Cliff reviews before merge.
+
 * CANCELLED Correct Priority-1 Globe anchor errors
 CLOSED: [2026-08-25 Tue 10:48]
 :PROPERTIES:
@@ -200,12 +247,19 @@ rom.rom.arabic=; Abbott: mixed with non-Shakespeare citations,
 needs an abbreviation whitelist to separate). Malformation rates
 measured where =@n= exists: Schmidt 0.03%, Onions 1.7%.
 
-* TODO citeStructure migration for reference works
+* CANCELLED citeStructure migration for reference works
+CLOSED: [2026-12-18 Fri]
 :PROPERTIES:
 :CUSTOM_ID: phase1/citestructure-refworks
 :ASSIGNEES: Cliff, Claude Code
 :DEPENDS: phase1/bibl-survey
 :END:
+*Cancelled <2026-12-18>:* the reference works are regenerated from their P4
+sources, not migrated from the P5 (=forum.org= =#process/regenerate-from-p4=).
+Schmidt's =citeStructure= comes with its regeneration in
+=schmidt-lexicon-workshop=; Dyce, Onions and Abbott get theirs from the P4
+converter (=#p4/dyce-pilot= first).
+
 Abbott, Schmidt, Onions, Dyce each need =citeStructure= before MVP's
 =ReferenceParser= can chunk them. The appropriate structure depends on
 the actual document structure, which the content audit will establish.
@@ -354,12 +408,17 @@ regnal/biblical roman-numeral citations, the pronoun =I=, Schmidt's
 dash-for-stem convention) -- see the report for the full list and the
 evidence behind each. No corpus data modified.
 
-* TODO Reconstruct <sense> boundaries in Schmidt
+* CANCELLED Reconstruct <sense> boundaries in Schmidt
+CLOSED: [2026-12-18 Fri]
 :PROPERTIES:
 :CUSTOM_ID: phase1/sense-boundary-reconstruction
 :ASSIGNEES: Claude Code
 :DEPENDS: phase1/sense-boundary-survey
 :END:
+*Cancelled <2026-12-18>:* done in =schmidt-lexicon-workshop=. The
+2026-12-01 Lex-0 draft encodes senses (=reports/2026-12-01-schmidt-progress.org=
+there).
+
 See [[file:forum.org::#citations/sense-boundary-reconstruction][#citations/sense-boundary-reconstruction]] and
 =doc/schmidt-sense-boundary-survey-report.org=.
 
@@ -376,12 +435,16 @@ pipeline described in [[file:schmidt-record-extraction-strategy.org][schmidt-rec
 on the P4 source and emitting =senses.tsv= rather than editing XML.
 Depends on =phase1/schmidt-extract-identity=.
 
-* TODO Build Schmidt record-extraction pass 1: identity and oRef
+* CANCELLED Build Schmidt record-extraction pass 1: identity and oRef
+CLOSED: [2026-12-18 Fri]
 :PROPERTIES:
 :CUSTOM_ID: phase1/schmidt-extract-identity
 :ASSIGNEES: Claude Code
 :DEPENDS: phase1/sense-boundary-survey
 :END:
+*Cancelled <2026-12-18>:* done in =schmidt-lexicon-workshop=, which
+produced the 2026-12-01 Lex-0 draft (=@key= identities, =<oRef>=).
+
 Read [[file:schmidt-record-extraction-strategy.org][schmidt-record-extraction-strategy.org]] first -- it records the
 decisions this task implements and the evidence behind them. Summary of
 what changed: Schmidt's Lexicon is a database, not a text; the P4
@@ -671,8 +734,13 @@ pp, luc) and under-encoded files (tro, per) from this pass.
 :PROPERTIES:
 :CUSTOM_ID: phase2/reference-works-pipeline
 :ASSIGNEES: Claude Code
-:DEPENDS: phase1/citestructure-refworks, phase2/register-englit
+:DEPENDS: p4/dyce-pilot, phase2/register-englit
 :END:
+*Re-scoped <2026-12-18>:* the reference works reach MVP as they are
+regenerated from the P4 (=forum.org= =#process/regenerate-from-p4=): Schmidt
+from =schmidt-lexicon-workshop= (integration test with Charles pending),
+Dyce first of the others.
+
 Run Abbott, Schmidt, Onions, Dyce through the pipeline. Lexical works
 chunk by headword; likely to surface encoding issues not caught in the
 survey. Review output with Cliff.
@@ -706,12 +774,17 @@ feature branch off =dev=; either way, settle what =main= is for.
 
 * Phase 3: Citation linking
 
-* TODO Build play-abbreviation → CTS URN mapping
+* CANCELLED Build play-abbreviation → CTS URN mapping
+CLOSED: [2026-12-18 Fri]
 :PROPERTIES:
 :CUSTOM_ID: phase3/play-abbr-map
 :ASSIGNEES: Cliff, Claude Code
 :DEPENDS: phase0/cts-urns, phase1/bibl-survey
 :END:
+*Cancelled <2026-12-18>:* the Schmidt resolver in =schmidt-lexicon-workshop=
+maps Schmidt's printed abbreviations itself. Dyce, Onions and Abbott will
+need their own, as part of linking their citations after regeneration.
+
 *Superseded <2026-09-29>:* the CorpusMap and Globe→FTLN translation this
 task builds on are retired; Globe citations resolve against the Globe
 edition's own lineation. The play-abbreviation table itself is
@@ -740,12 +813,17 @@ citations from Jonson/Spenser/Bible references first, which doesn't
 exist yet (see forum =#encoding/citestructure-refworks-strategy=,
 Strategies A and D).
 
-* TODO Write <bibl> resolver (dry-run first)
+* CANCELLED Write <bibl> resolver (dry-run first)
+CLOSED: [2026-12-18 Fri]
 :PROPERTIES:
 :CUSTOM_ID: phase3/bibl-resolver
 :ASSIGNEES: Claude Code
 :DEPENDS: phase3/play-abbr-map
 :END:
+*Cancelled <2026-12-18>:* for Schmidt, done in =schmidt-lexicon-workshop=
+(Globe CTS URNs in the 2026-12-01 draft). For Dyce, Onions and Abbott, a
+new task once they are regenerated (=#process/regenerate-from-p4=).
+
 *Superseded <2026-09-29>:* there is no CorpusMap to resolve through.
 Globe citations resolve against the regenerated Globe edition's
 lineation (=milestone[@ed='Globe']=). Re-scope this task before starting
