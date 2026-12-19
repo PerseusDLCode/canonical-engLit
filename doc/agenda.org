@@ -294,6 +294,61 @@ entries against the 1904 page images and PDF in =../dyce-witnesses=, to
 estimate the P4's own error rate before trusting it for Onions and
 Abbott.
 
+* TODO Dyce: classify the entries and check their lemmas against the Globe
+DEADLINE: <2026-12-22 Tue>
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-headword-classes
+:ASSIGNEES: Claude Code, Cliff
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-revisions
+:END:
+Read [[file:forum.org::#p4/dyce-headwords][#p4/dyce-headwords]], especially its Review: Dyce
+files a phrase under its key word and moves the preceding words after a
+dash, so the printed lemma is /words after the dash + headword + words
+between the headword and the dash/. This task tests that reading
+against the Globe and classifies every entry. It is analysis only:
+nothing in =data/= changes.
+
+*Inputs:* =data/dyce/glossary/dyce.glossary.perseus-eng1.xml=; the
+Globe editions =data/shakespeare/*/shakespeare.*.globe.xml=;
+=perseus-cts= (=dev=) for resolving Globe URNs. The tool goes in
+=corpus-tools=; its output in =doc/dyce-headwords/=.
+
+1. *Location.* For each Shakespeare citation take the work from
+   =bibl/@n= (=shak. mm ...=) and act, scene and line from the printed
+   text ("i. 1. 42"): the P4 =@n= often lacks the line. Report any
+   citation whose location cannot be read.
+2. *Lemma.* For entries with a dash before their first citation, or
+   with a =<quote>= directly after the headword, reconstruct the lemma by
+   the rule (drop the trailing comma of the moved-back words). For the
+   run-on case (/Adonis'/), the lemma is the headword plus the quotation.
+3. *Check against the Globe.* Normalize case, punctuation and
+   apostrophes; look for the lemma at the cited line and up to two lines
+   either side (a lemma can cross a line). Status: =exact=, =near=
+   (small edit distance; give it), =not-found=, =no-location=.
+4. *Classify* every entry, from cues, as =word-gloss=, =phrase-gloss=
+   (lemma longer than the headword, two or more Shakespeare locations),
+   =passage-note= (one location, lemma found at it), =cross-reference=
+   (the entry is only "See ..."), or =unclear=. Record the cues used, so
+   the rule can be inspected.
+
+*Outputs* in =doc/dyce-headwords/=:
+- =entries.tsv=: one row per entry (id, headword, class, cues,
+  reconstructed lemma, location, match status, the Globe text matched,
+  the entry's first =<pb n>=).
+- =review.tsv=: every =not-found=, =near= and =unclear= row, plus a
+  stratified sample of about 40 from the other classes, for Cliff to
+  check against the 1904 page images (=../dyce-witnesses=; =<pb n>= is
+  /part.page/).
+- =report.org=: counts by class and by match status, the rule as
+  implemented, and what the failures have in common.
+
+*Done when:* every entry has a class; every reconstructed lemma has a
+match status; the review sheet is ready for Cliff; =data/= unchanged.
+The Globe-lookup code should be reusable by =p4/dyce-verification=,
+which checks all the Shakespeare citations. Topic branch; Cliff reviews.
+Wanted before the group meeting on 2026-12-22.
+
 * TODO Onions: survey the P4, then regenerate
 :PROPERTIES:
 :CUSTOM_ID: p4/onions

@@ -1116,7 +1116,7 @@ regenerated.
 :CUSTOM_ID: p4/dyce-headwords
 :ASSIGNEES: Cliff
 :SOURCE: chat/2026-12-19
-:DISPOSITION: open
+:DISPOSITION: recommended
 :END:
 Raised by Cliff while reviewing the regenerated Dyce
 (=p4/dyce-revisions=). The converter, like the P4, treats =<orth>= as a
@@ -1210,3 +1210,72 @@ additive.
    Cliff or Claude Chat, or a person's pass over the whole set?
 3. Should this be an =agenda.org= task now (=p4/dyce-headword-roles=,
    depending on =p4/dyce-revisions=, ahead of =p4/onions=)?
+
+*** Review (Claude Chat, 2026-12-19)
+The examples above are one convention, not two, and it is not "the word
+a quotation lacks". Dyce files a phrase under its key word, as an index
+does ("Agenor, The daughter of"), and moves the words that precede the
+key word after a dash. The printed lemma is: the words after the dash,
+then the headword, then any words between the headword and the dash.
+
+| As printed                           | Lemma                                   | Globe       |
+|--------------------------------------+-----------------------------------------+-------------|
+| /advertise/ --- To one that can my part in him | To one that can my part in him advertise | MM 1.1.42   |
+| /abjects/ --- The queen's            | The queen's abjects                     | R3 1.1.106  |
+| /Agenor/ --- The daughter of         | The daughter of Agenor                  | Shr. 1.1.163 |
+| /mineral/ of metals base --- A       | A mineral of metals base                | Ham. 4.1.26 |
+| /Adonis'/ gardens That one day ...   | (no inversion; the headword runs on)    | 1H6 1.6.6   |
+
+The P4's encoders did not see the convention: they tagged the
+moved-back words as =<quote>=, so "The queen's," reads as Shakespeare
+quoted at R3 1.1.106 when it is half of the headword. The P4 also tags
+editors' notes ("means 'the most servile of her subjects'" (MASON)) as
+=<cit><quote>=, like Shakespeare's words.
+
+*Three kinds of entry, one alphabet.*
+- /Word gloss./ A word, its sense, illustrative citations (/besort/: to
+  suit, to befit; Lr. 1.4.250). The dictionary model fits.
+- /Phrase gloss./ An inverted phrase used in several places (/aim/ ---
+  Cry: "cry aim", an expression borrowed from archery, with several
+  citations). An idiom; still a dictionary entry.
+- /Passage note./ A phrase at one place in the plays, with an
+  explanation that often quotes earlier editors (/advertise/, /abjects/,
+  /Agenor/, /mineral/, /Adonis'/). Structurally a variorum note: lemma,
+  location, commentary. These are annotations on the Globe.
+
+Size, from the regenerated file (overlapping cues, not classes): 741
+entries have a dash before their first citation; 179 run the headword
+straight into a quotation; 3,927 cite exactly one Shakespeare passage;
+1,856 cite an editor; 284 open with a cross-reference ("See ...").
+
+*Recommendation.*
+1. /Test the reading against the Globe before designing markup/
+   (=p4/dyce-headword-classes=). Reconstruct each candidate's lemma by
+   the inversion rule and look for it at the cited Globe line. A match
+   confirms both the rule and the entry's kind; only the failures need
+   a person. The page images are needed for one thing the P4 lacks: how
+   far Dyce's bold runs, which is his own marking of the lemma.
+2. /Keep one TEI file, in print order, and say what each part is/:
+   entry =@type= for the kind; the moved-back words marked as part of
+   the lemma, not as =<quote>=; =<cit>= typed to tell Shakespeare's
+   words from an editor's note (Schmidt's Lex-0 types =<cit>= too).
+   Elements to be chosen after step 1, against =perseus_lexical=. The
+   words and their order stay the P4's.
+3. /Derive the passage notes for MVP's annotation layer/: records with
+   a target (a Globe CTS URN), the lemma and the note, the same shape as
+   =nvs-annotations=. A Dyce note on Hamlet 4.1.26 then appears at that
+   passage. The record format to be agreed with Charles; the
+   Hypervariorum raises the same question.
+
+Onions does not wait for this. Its P4 is a dictionary (6,087 =<sense>=
+in 10,008 entries; the dash after a headword occurs once), so it can go
+through =p4-lexicon= once the lexicon citation scheme is settled
+(=p4/lexicon-citation-scheme=). Abbott is a grammar and is treated
+separately.
+
+Answers to the questions above: (1) MVP needs the relation, for the
+annotation layer, not only the resolver. (2) A program classifies and
+checks against the Globe; Cliff reads the failures and a sample against
+the page images. (3) Yes: =p4/dyce-headword-classes=, ahead of
+=p4/onions=' regeneration, to be done before the group meeting on
+2026-12-22.
