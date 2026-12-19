@@ -167,7 +167,8 @@ spec: editor and possessive-author =<author corresp>=, a per-case table
 for loose text in =<cit>=, and the listed corrections to the P4's words.
 Follow-up: =p4/dyce-revisions=.
 
-* TODO Dyce: entry ids from the key, part.page numbers, a space after the headword
+* DONE Dyce: entry ids from the key, part.page numbers, a space after the headword
+CLOSED: [2026-12-19 Sat]
 :PROPERTIES:
 :CUSTOM_ID: p4/dyce-revisions
 :ASSIGNEES: Claude Code
@@ -202,6 +203,12 @@ of the form =idNN=; every =<pb n>= unique; =perseus-cts= resolves all
 6,124 entry URNs; the report updated. The 357 changed URNs are listed;
 nothing cites them yet. Topic branches as before; Cliff reviews before
 merge.
+
+*Status 2026-12-19:* done. Merged into canonical-engLit =mvp=
+(=f256e02=); the converter changes are on corpus-tools
+=p4/dyce-revisions=, to be merged into =main=. The headword question
+raised in review is open: =#p4/dyce-headwords= in =forum.org=.
+
 
 * TODO Dyce: page facsimiles
 :PROPERTIES:
