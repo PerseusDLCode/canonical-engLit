@@ -1071,3 +1071,103 @@ left open.
   duplicated).
 - Branches (unmerged, for Cliff's review): canonical-engLit
   =p4/dyce-regenerate=; corpus-tools =p4/lexicon-converter=.
+
+** Dyce headwords: lemma, start of a quotation, or the word a quotation lacks
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-headwords
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:DISPOSITION: open
+:END:
+Raised by Cliff while reviewing the regenerated Dyce
+(=p4/dyce-revisions=). The converter, like the P4, treats =<orth>= as a
+dictionary headword with its definition or citations after it. In Dyce
+that is only one of the things a headword can be. Nothing here changes
+the words of the regenerated file; the question is what the encoding
+should say about them.
+
+*** What the headword is, by example
+1. *A term, as in a dictionary.* /abate/ -- to lower, to depress. The
+   headword is the lemma and what follows defines it.
+2. *The start of a quotation.* /Adonis'/ -- /gardens That one day
+   bloom'd and fruitful were the next/ (1 Henry VI, i. 6. 6). The
+   headword is the first word of the Shakespeare phrase: the printed
+   page runs it on in boldface and then italics, and it reads
+   "Adonis' gardens That one day ...". In the P4 the =<quote>= holds
+   only "gardens That one day ...".
+3. *The word a quotation lacks.* /advertise/ -- /To one that can my
+   part in him,/ (Measure for Measure, i. 1. 42). The line is "To one
+   that can my part in him advertise;". The headword is the word the
+   quotation leaves out (the Dyce convention is to lift the glossed word
+   to the front), so the P4's =<quote>= is a truncated line. Its second
+   =<cit>= is of a different kind again: "To one who is himself already
+   sufficiently conversant with the nature and duties of my office"
+   (MALONE) is the editor's explanation, quoted from his note, not
+   Shakespeare's words.
+
+Cases 2 and 3 are the same convention seen from two ends: the entry's
+quotation is made of the headword plus the =<quote>=, in one order or
+the other.
+
+*** What the encoding records now
+- =<orth>= carries no =@rend= and =<quote>= carries none either. The
+  typography Cliff points to (bold headword, italic quotation) is in the
+  1904 page images, not in the P4, so the P4 cannot tell the three cases
+  apart. =<hi rend="ital">= occurs 1,205 times inside entries, =bold= twice;
+  the bold headword is carried by the element name.
+- The converter's rule that a space follows =</orth>= happens to read
+  correctly for case 2 ("Adonis' gardens"). For case 3 it yields
+  "advertise —To one ..."; the dash is the print convention marking that
+  the headword belongs with the quotation, not a pause in the text. The
+  rule was made for the dictionary case and does not settle this.
+- Adjacency gives only the size of the question, not an answer. Of the
+  6,124 entries, 1,684 have a =<cit>= directly after the headword and 551
+  have a dash and then a =<cit>=; these 2,235 are the candidates for
+  cases 2 and 3. 1,818 have other text before the first =<cit>= (likely
+  case 1, but "abate" is only the likeliest example). I have not read or
+  classified the candidates, and a =<cit>= after a headword is not proof
+  that the headword belongs to the quotation.
+
+*** Why it matters
+- *Citation resolution.* A Dyce quotation resolved against the Globe
+  needs the whole phrase. "To one that can my part in him," is a
+  truncated line; "... advertise" completes it and makes it match line
+  42. Matching the =<quote>= alone will miss or mismatch.
+- *The headword as an index term.* If the lexicon is searched or
+  displayed by =<orth>=, an =<orth>= that is also quotation text serves
+  two purposes, and the schema's idea of a headword (=perseus_lexical=;
+  I have not checked what it allows inside =<quote>=) may not fit it.
+- *Onions.* The same convention is likely in the other glossaries, so
+  whatever Dyce decides, Onions will inherit. (Not checked.)
+
+*** Options
+- *A. Leave it.* =<orth>= is the headword as printed, =<quote>= the
+  quotation as printed, no link. Cheapest; every consumer reconstructs
+  the phrase, and the reconstruction rule has to be found by someone.
+- *B. Mark the relation, change no words.* An attribute on the
+  =<quote>= (or =<cit>=) saying whether the headword begins it, ends it,
+  or is separate, with the three values above. Additive: the text and
+  its order stay the P4's. Needs a schema change in =perseus-schemas= if
+  =perseus_lexical.rng= has no suitable attribute.
+- *C. Encode the typography.* =@rend= for bold and italic from the page
+  images. This adds information the P4 does not have and runs against
+  "the P4 is the authority" (=#process/regenerate-from-p4=); it also
+  would not separate the cases, since every headword is bold and every
+  quotation italic. It is the signal a person uses, not one a program
+  can use alone.
+
+Recommendation: B, but not yet. First read a sample of the 2,235
+candidates against the page images (in =../dyce-witnesses=), enough to
+see how often the headword is part of the quotation, whether it is
+always at the front or the end, and whether the dash predicts case 3.
+Then decide which values the attribute needs. This does not block merging
+=p4/dyce-revisions=: the file keeps the P4's words and order, and B is
+additive.
+
+*** Questions for Cliff
+1. Does the MVP need to represent the headword-in-quotation relation
+   (display, search), or only the citation resolver?
+2. Who classifies the 2,235: a pattern plus a read of the page images by
+   Cliff or Claude Chat, or a person's pass over the whole set?
+3. Should this be an =agenda.org= task now (=p4/dyce-headword-roles=,
+   depending on =p4/dyce-revisions=, ahead of =p4/onions=)?
