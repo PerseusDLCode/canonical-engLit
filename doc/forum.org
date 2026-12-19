@@ -1016,13 +1016,15 @@ left open.
   otherwise the entry's P4 =orth/@id= (357: 4 duplicated keys, and keys
   with spaces, apostrophes, ="!"=). The P4 =entryFree/@n= is not used:
   two entries carry the placeholders ="ZZZ"= and ="ZZZZ"=. The entry
-  URN is =...:A.abate1= (alpha, then entry).
+  URN is =...:A.abate1= (alpha, then entry). /Ids superseded by the
+  update below./
 - *Structure.* The P4's two =<text>= elements are Parts I (A--L) and
   II (M--Z) of the 1904 Dana Estes volume, which combined what had
   appeared in 1901 as two volumes. One =<body>=; the numbered divisions
   become plain =<div>=; each part opens with =<milestone unit="part"
   type="part" n="I|II">=; a =<note type="structure">= in =sourceDesc=
-  says so. Page numbers restart at 1 in Part II, as in the P4.
+  says so. Page numbers restart at 1 in Part II, as in the P4. /Page
+  numbering superseded by the update below./
 - *=<reg orig>= becomes text.* The P4's 320 empty =<reg orig="etc."/>=
   were a workaround for =<cit>= taking no free text; =perseus_lexical=
   has no =reg= or =orig=. The printed words go in as plain text (every
@@ -1069,8 +1071,45 @@ left open.
   word check passes for all 6,124 entries and the whole body;
   =perseus-cts= resolves all 6,124 entry URNs (6,124 distinct, none
   duplicated).
-- Branches (unmerged, for Cliff's review): canonical-engLit
-  =p4/dyce-regenerate=; corpus-tools =p4/lexicon-converter=.
+- Merged by Cliff and pushed on 2026-12-19: canonical-engLit =mvp=
+  (from =p4/dyce-regenerate=) and corpus-tools =main= (from
+  =p4/lexicon-converter=). MVP builds the new file from =mvp=;
+  =glossary.xml= is gone.
+
+*** Decision (update)
+[2026-12-19] Cliff, after Claude Chat's review of the pilot:
+- *Entry ids from the key.* The 357 =idNN= ids taken from the P4
+  =orth/@id= make CTS URNs that say nothing (=...:A.id15= for /abortive
+  pride/), and they are what other works would cite. Every =@xml:id= is
+  made from the P4 =@key=: the key itself where it is a valid XML name,
+  as now; otherwise the key with spaces turned into hyphens and the
+  characters an XML name cannot hold dropped (=abortive-pride=,
+  =accomplishd=, =adversity=). Where two keys give the same id, the
+  second and later get =-2=, =-3=, ... A derived id may not equal
+  another entry's key. =@n= keeps the key unchanged.
+- *Page numbers carry the part.* The 1904 volume prints the two 1901
+  volumes as one and repeats their page numbers, so a bare page number
+  is ambiguous (432 repeat). =<pb n>= becomes /part.page/: =n="1.12"=,
+  =n="2.12"=. Each =<pb>= will also get =@facs= pointing at its page
+  image; that is future work (=p4/dyce-facs=).
+- *A space after the headword.* The P4 runs the definition onto the
+  headword (=<orth>abate</orth>to lower=), leaving the space to the
+  renderer. The converter inserts one space after =</orth>= unless the
+  next character is whitespace or closing punctuation (=, . ; : ! ? ) ]=). It is a listed rule,
+  not a correction to the words.
+- These three are converter changes; Dyce is regenerated with them
+  (=p4/dyce-revisions=). Onions waits for them.
+
+*** Open question: one citation scheme for all the lexica
+Schmidt, Dyce and Onions should be cited the same way. Dyce now cites
+alpha division then entry (=...:A.abate1=), so a citation has to know
+the entry's letter. The Schmidt Lex-0 draft identifies an entry by its
+file and =@xml:id=. Since entry ids are unique within each lexicon, an
+entry-only =citeStructure= (=...:abate1=) would serve all three and
+would not depend on how a lexicon is divided. The choice is tied to how
+MVP divides a lexicon into pages and to Schmidt's delivery format; Cliff
+to settle it with Charles (meeting 2026-12-21) before Onions is
+regenerated.
 
 ** Dyce headwords: lemma, start of a quotation, or the word a quotation lacks
 :PROPERTIES:

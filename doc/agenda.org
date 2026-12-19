@@ -108,7 +108,8 @@ the same nested layout is separate, later work, not done here.
 
 * Phase 1: Corpus repair (canonical-engLit/mvp branch)
 
-* TODO Dyce pilot: regenerate the glossary from the P4
+* DONE Dyce pilot: regenerate the glossary from the P4
+CLOSED: [2026-12-19 Sat]
 :PROPERTIES:
 :CUSTOM_ID: p4/dyce-pilot
 :ASSIGNEES: Claude Code
@@ -155,15 +156,74 @@ passes or lists every exception; the difference report is in
 =perseus-cts= resolves every entry URN. Commit on a topic branch from
 =mvp=; Cliff reviews before merge.
 
-*Status 2026-12-19:* implemented and committed, awaiting Cliff's
-review before merge (canonical-engLit =p4/dyce-regenerate=; corpus-tools
-=p4/lexicon-converter=, =make p4-dyce=). All the "done when" checks pass
-except one that was deliberately changed: there is no =<reg>= in the
-output, the 320 are text (see =#process/dyce-pilot-decisions=, which
-records this and the other decisions; report:
-=doc/dyce-regeneration-report.org=). Beyond the spec: editor and
-possessive-author =<author corresp>=, a per-case table for loose text
-in =<cit>=, and the listed corrections to the P4's words.
+*Status 2026-12-19:* done. Reviewed and merged by Cliff, and pushed:
+canonical-engLit =mvp= (from =p4/dyce-regenerate=), corpus-tools =main=
+(from =p4/lexicon-converter=; =make p4-dyce=). All the "done when"
+checks pass except one that was deliberately changed: there is no
+=<reg>= in the output, the 320 are text (see
+=#process/dyce-pilot-decisions=, which records this and the other
+decisions; report: =doc/dyce-regeneration-report.org=). Beyond the
+spec: editor and possessive-author =<author corresp>=, a per-case table
+for loose text in =<cit>=, and the listed corrections to the P4's words.
+Follow-up: =p4/dyce-revisions=.
+
+* TODO Dyce: entry ids from the key, part.page numbers, a space after the headword
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-revisions
+:ASSIGNEES: Claude Code
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-pilot
+:END:
+Three changes to =corpus-tools= =p4-lexicon=, decided in
+[[file:forum.org::#process/dyce-pilot-decisions][#process/dyce-pilot-decisions]] (Decision (update)). Make them general
+to lexica, not Dyce-keyed; Onions will use them.
+
+1. *Entry ids.* =@xml:id= from the P4 =@key= for every entry: the key
+   where it is a valid XML name (unchanged); otherwise spaces become
+   hyphens and characters an XML name cannot hold are dropped
+   (/abortive pride/ -> =abortive-pride=, /accomplish'd/ ->
+   =accomplishd=, /adversity!/ -> =adversity=); runs of hyphens
+   collapse, and leading and trailing hyphens go. Clashes get =-2=,
+   =-3=, ... in document order, and a derived id may not equal any
+   entry's key. No id comes from =orth/@id= any more. The report lists
+   every derived id with its key.
+2. *Page numbers.* =<pb n>= is /part.page/ (=1.12=, =2.12=), the part
+   taken from the =<milestone unit="part">= the page follows. Every
+   =<pb n>= in the file is then unique; check it. No =@facs= yet
+   (=p4/dyce-facs=).
+3. *Space after the headword.* Insert one space after =</orth>= unless
+   the next character is whitespace or closing punctuation
+   (=, . ; : ! ? ) ]=). Count the
+   insertions in the report.
+
+*Done when:* Dyce regenerated with =make p4-dyce=; valid against
+=perseus_lexical.rng=; the word check passes; 6,124 distinct ids, none
+of the form =idNN=; every =<pb n>= unique; =perseus-cts= resolves all
+6,124 entry URNs; the report updated. The 357 changed URNs are listed;
+nothing cites them yet. Topic branches as before; Cliff reviews before
+merge.
+
+* TODO Dyce: page facsimiles
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-facs
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-revisions
+:END:
+Future work. Give each =<pb>= an =@facs= pointing at its page image of
+the 1904 volume (=../dyce-witnesses=), as Schmidt's entries point at the
+1902 IIIF canvases. Needs a page map from /part.page/ to image.
+
+* TODO Settle one citation scheme for the lexica
+:PROPERTIES:
+:CUSTOM_ID: p4/lexicon-citation-scheme
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:END:
+See the open question at the end of
+[[file:forum.org::#process/dyce-pilot-decisions][#process/dyce-pilot-decisions]]: alpha.entry (Dyce now) or entry only, for
+Schmidt, Dyce and Onions alike. To settle with Charles (2026-12-21),
+together with how MVP divides a lexicon into pages. Blocks =p4/onions=.
 
 * TODO Resolve <hi rend="ital"> into <foreign> in the regenerated lexica
 :PROPERTIES:
@@ -232,7 +292,7 @@ Abbott.
 :CUSTOM_ID: p4/onions
 :ASSIGNEES: Claude Code
 :SOURCE: chat/2026-12-19
-:DEPENDS: p4/dyce-pilot
+:DEPENDS: p4/dyce-revisions, p4/lexicon-citation-scheme
 :END:
 Reuse the =p4-lexicon= converter. First a survey, no code: entities,
 elements and attributes of the Onions P4 against the converter's rules
