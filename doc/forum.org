@@ -992,3 +992,82 @@ How the regeneration is done:
   Charles. When the last is replaced, they are tagged and removed.
 
 Dyce is the pilot: =p4/dyce-pilot= in =agenda.org=.
+
+** Dyce pilot: what was decided and found
+:PROPERTIES:
+:CUSTOM_ID: process/dyce-pilot-decisions
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:DISPOSITION: adopt
+:END:
+The Dyce pilot (=p4/dyce-pilot= in =agenda.org=) regenerated
+=data/dyce/glossary/dyce.glossary.perseus-eng1.xml= from
+=Renaissance/Dyce/copyright/dyce.xml= with =corpus-tools= =p4-lexicon=
+(=make p4-dyce=). The converter raises on any element or attribute it
+has no rule for, so every departure from the P4 is a rule in code and
+a line in =doc/dyce-regeneration-report.org=. The general decision
+(=#process/regenerate-from-p4=) stands; these are the specific ones it
+left open.
+
+*** Decision
+[2026-12-19] Cliff:
+- *Entry identifiers.* =entryFree/@n= holds the P4 =@key=. =@xml:id=
+  is the key when it is a valid, unique XML name (5,767 entries);
+  otherwise the entry's P4 =orth/@id= (357: 4 duplicated keys, and keys
+  with spaces, apostrophes, ="!"=). The P4 =entryFree/@n= is not used:
+  two entries carry the placeholders ="ZZZ"= and ="ZZZZ"=. The entry
+  URN is =...:A.abate1= (alpha, then entry).
+- *Structure.* The P4's two =<text>= elements are Parts I (A--L) and
+  II (M--Z) of the 1904 Dana Estes volume, which combined what had
+  appeared in 1901 as two volumes. One =<body>=; the numbered divisions
+  become plain =<div>=; each part opens with =<milestone unit="part"
+  type="part" n="I|II">=; a =<note type="structure">= in =sourceDesc=
+  says so. Page numbers restart at 1 in Part II, as in the P4.
+- *=<reg orig>= becomes text.* The P4's 320 empty =<reg orig="etc."/>=
+  were a workaround for =<cit>= taking no free text; =perseus_lexical=
+  has no =reg= or =orig=. The printed words go in as plain text (every
+  parent allows text), with a space added where the P4 ran them onto
+  the preceding word (19 cases). The old P5 had dropped them.
+- *Loose text inside =<cit>=* (eight entries; P5 =cit= takes none):
+  a per-case table, =CIT_TEXT_FIXES= in =lexicon_p4.py=: text moved
+  inside the neighbouring element (=carry1=, =giglets=, =marry=,
+  =month's=, =depose1=), the =<cit>= split (=cock4=, =dup=), or two
+  bibls merged (=sere=).
+- *Editor attributions.* A =<bibl>= whose =@n= is a capitalised
+  surname (1,731: JOHNSON, STEEVENS, MALONE, ...) loses the =@n= and
+  has the name(s) wrapped in =<author corresp="#surname">= (1,733
+  authors; compounds such as "JOHNSON and STEEVENS" included).
+  =sere= is now =(<author>SINGER</author>, after
+  <author>DOUCE</author>)=.
+- *Possessive authors.* 597 bibls with no =@n= ("Nares's Gloss.") have
+  the name wrapped the same way (608 authors, 126 names). The slug is
+  the printed name lower-cased (=#du-cange=, =#john-heywood=; a bare
+  Heywood points at neither). Not people, so left alone: The Winter's
+  Tale, St. Paul's, Calf's-skin.
+- *Corrections to the P4's words* (the only ones; the word check is
+  against the P4 with these applied): a space in =afterDOUCE=; the
+  placeholder in =aimZZZe= (entry =ay=) is =<foreign
+  xml:lang="ita">aim&egrave;</foreign>=. (Cliff wrote ="it"=; the file
+  uses the three-letter idents of its own =langUsage= and its other
+  =<foreign>=, so ="ita"=. One line in =RAW_FIXES= if you want ="it"=.)
+- *Out of scope, reaffirmed.* Resolving the non-Shakespeare citations
+  to other commentaries belongs with the New Variorum Shakespeare. The
+  =#surname= pointers have no target until an authority list exists
+  (=perseus_lexical= has no =listPerson=). The 4 malformed Shakespeare
+  =bibl/@n= (=ven 909=, =per 2.gow.35=, =h5 4.pro.19=, =shak sonn
+  32.7=) and the ~730 other unresolved bibls are untouched.
+
+*** Findings
+- The P4 has 13,063 =bibl/@n= (the task said 12,117). All are kept:
+  11,332 as =@n=, 1,731 as =author/@corresp=.
+- The old P5's losses beyond those the forum recorded: the =<reg>=
+  texts, loose text in =<cit>= (twice replaced by a stray =<gap/>=),
+  and four mangled characters (=nŌbre=, =RhodŌpis=, =hŌme=,
+  =sᷗavoir= for the P4's =nōbre=, =Rhodōpis=, =hōme=, =sçavoir=). No
+  deliberate correction in the old P5 was found; none is carried over.
+- Checks: valid against =perseus_lexical.rng= (jing, no errors); the
+  word check passes for all 6,124 entries and the whole body;
+  =perseus-cts= resolves all 6,124 entry URNs (6,124 distinct, none
+  duplicated).
+- Branches (unmerged, for Cliff's review): canonical-engLit
+  =p4/dyce-regenerate=; corpus-tools =p4/lexicon-converter=.

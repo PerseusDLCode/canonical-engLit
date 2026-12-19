@@ -155,6 +155,92 @@ passes or lists every exception; the difference report is in
 =perseus-cts= resolves every entry URN. Commit on a topic branch from
 =mvp=; Cliff reviews before merge.
 
+*Status 2026-12-19:* implemented and committed, awaiting Cliff's
+review before merge (canonical-engLit =p4/dyce-regenerate=; corpus-tools
+=p4/lexicon-converter=, =make p4-dyce=). All the "done when" checks pass
+except one that was deliberately changed: there is no =<reg>= in the
+output, the 320 are text (see =#process/dyce-pilot-decisions=, which
+records this and the other decisions; report:
+=doc/dyce-regeneration-report.org=). Beyond the spec: editor and
+possessive-author =<author corresp>=, a per-case table for loose text
+in =<cit>=, and the listed corrections to the P4's words.
+
+* TODO Resolve <hi rend="ital"> into <foreign> in the regenerated lexica
+:PROPERTIES:
+:CUSTOM_ID: p4/hi-to-foreign
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-pilot
+:END:
+The P4 marks italics with =<hi rend="ital">= (the spelling is =ital=, not
+=italic=; 1,084 in Dyce) and, in 25 places, =<foreign lang="greek">=.
+Many of the italics are foreign words (Dyce's =ay= entry had
+=aim&egrave;=, now =<foreign xml:lang="ita">=), but italics also mark
+titles, emphasis and quoted words, so the conversion must not be
+indiscriminate. Needs a survey of what the Dyce (and Onions) italics
+are, a rule for which become =<foreign>= (language from context), and
+the rest left as =<hi>=. Not done in the pilot: the pilot keeps the
+P4's =<hi>= as is.
+
+* TODO Examine the use of <lb/> in the regenerated lexica
+:PROPERTIES:
+:CUSTOM_ID: p4/lb-verse-lines
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-pilot
+:END:
+Dyce has 1,368 =<lb/>=, 885 of them inside =<quote>=, 252 in
+=entryFree=, 143 in =<cit>=, 47 in =<bibl>=. A quick inspection
+suggests they mark the lines of verse quotations (16 =<gap/>= sit next
+to them, probably omitted line parts). Establish which =<lb/>= are verse
+lines and which are print line-breaks, and decide whether verse quotes
+become =<l>=/=<lg>= (the schema has the verse module) or keep =<lb/>=.
+The pilot keeps every =<lb/>= as in the P4.
+
+* TODO Authority list for the <author corresp> pointers
+:PROPERTIES:
+:CUSTOM_ID: p4/author-authority-list
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-pilot
+:END:
+Dyce's 1,733 editor and 608 possessive =<author corresp="#slug">= point
+at nothing: =perseus_lexical= has no =listPerson=, and the slugs are
+the printed names (=#nares=, =#du-cange=, =#john-heywood=). Decide
+where the persons are defined (a shared authority list; likely with the
+New Variorum Shakespeare work, which also owns resolving the
+non-Shakespeare citations) and whether the slugs become its ids.
+
+* TODO Dyce: check the citations against the Globe and a sample against the print
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-verification
+:ASSIGNEES: Claude Code
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-pilot
+:END:
+=#process/regenerate-from-p4= says the reference works the Hypervariorum
+cites get their Shakespeare citations checked against the Globe, and
+that the printed edition is the final authority. The pilot did neither.
+(1) The 11,328 =shak.= =bibl/@n= against the Globe editions (the P4
+=@n= is unreliable; the display text is authoritative). (2) A sample of
+entries against the 1904 page images and PDF in =../dyce-witnesses=, to
+estimate the P4's own error rate before trusting it for Onions and
+Abbott.
+
+* TODO Onions: survey the P4, then regenerate
+:PROPERTIES:
+:CUSTOM_ID: p4/onions
+:ASSIGNEES: Claude Code
+:SOURCE: chat/2026-12-19
+:DEPENDS: p4/dyce-pilot
+:END:
+Reuse the =p4-lexicon= converter. First a survey, no code: entities,
+elements and attributes of the Onions P4 against the converter's rules
+(it raises on anything without one), and the known =<cit>=/=<bibl>=
+damage in the P5 (=#process/regenerate-from-p4=). Expect new
+=CIT_TEXT_FIXES= cases and attributions that need the name logic made
+configurable rather than Dyce-keyed.
+
 * CANCELLED Correct Priority-1 Globe anchor errors
 CLOSED: [2026-08-25 Tue 10:48]
 :PROPERTIES:

@@ -99,7 +99,7 @@
     	Revision 1.5  2009/05/27 16:11:33  rsingh04
     	added/fixed cvs log keyword
 </change>
-      <change>Regenerated 2026-12-19 from Renaissance/Dyce/copyright/dyce.xml (sha256 06c290d0cbcb1b3a) by corpus-tools p4-lexicon, commit 7fbb682. Generated file: change the converter or its inputs, not this file.</change>
+      <change>Regenerated 2026-12-19 from Renaissance/Dyce/copyright/dyce.xml (sha256 06c290d0cbcb1b3a) by corpus-tools p4-lexicon, commit f84fb74. Generated file: change the converter or its inputs, not this file.</change>
     </revisionDesc>
   </teiHeader>
   <text xml:lang="eng">
@@ -2968,7 +2968,7 @@
        </entryFree>
        <entryFree n="ay" xml:id="ay"><orth>ay</orth><quote>me,</quote>ah me, alas. This
         interjection, whoch occurs many times in Shakespeare, and which his editions generally alter
-        to <hi rend="ital">ah me,</hi> is the Italian aimZZZe (e.g. Dante has 
+        to <hi rend="ital">ah me,</hi> is the Italian <foreign xml:lang="ita">aimè</foreign> (e.g. Dante has 
          <quote>"Aime, che piaghe vidi,"</quote>
          etc.
          <bibl> Inferno, C. xvi. 10).</bibl>
