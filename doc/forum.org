@@ -1279,3 +1279,46 @@ checks against the Globe; Cliff reads the failures and a sample against
 the page images. (3) Yes: =p4/dyce-headword-classes=, ahead of
 =p4/onions=' regeneration, to be done before the group meeting on
 2026-12-22.
+
+*** Voices in a passage note (Cliff, 2026-12-19; counts by Claude Code, 2026-12-20)
+Three entries headed /Mortimer/ show what a passage note can contain,
+beyond the lemma and its location (=doc/dyce-headwords/=):
+
+1. =Mortimer1=, 1 Henry VI ii. 5. 1. The lemma is a stage direction
+   (/Enter Mortimer, brought in a chair, and Gaolers/). The body is a long
+   quotation from Courtenay's /Commentary on the Historical Plays/ (vol.
+   i), who cites his own sources. This is the territory of Furness's
+   New Variorum.
+2. =Mortimer2=, 1 Henry IV iii. 2. 164 (printed so; Cliff's note says
+   104, to be checked on the page). Lemma /Lord Mortimer of Scotland/;
+   Dyce's own comment, then Steevens quoted.
+3. =Mortimer.=, 1 Henry IV i. 3. 144. Lemma /Trembling even at the name of
+   Mortimer. Wor. I cannot blame him ... blood?/ (the colon is inside the
+   speech). The body is Courtenay, vol. i p. 92, and inside his
+   quotation is Dyce's own interpolation, /[Note. Malone and others have
+   fallen into the same error]/.
+
+So there are at least three voices in one entry: Shakespeare's words
+(the lemma), a named commentator's quoted words (which may themselves
+quote and cite), and Dyce's own comment, which can sit outside a
+quotation or inside one. The P4 puts the second and third both in
+=<cit><quote>=, and tags the commentator with =<author corresp>= only
+(=#courtenay= occurs twice).
+
+Counts from the regenerated Dyce (the tool's cues, not a reading of the
+pages): 1,813 entries quote a named commentator or editor in a =<cit>=
+(Johnson 439, Steevens 408, Malone 293, Nares 103, Douce 90, Cotgrave 63);
+in 295 the quotation has square brackets; in only 2 is a bracketed
+/Note/ present. Square brackets are also Dyce's and the quoted
+authors' ordinary device for their own insertions and emendations, so 295
+is an upper bound on Dyce-inside-a-quotation.
+
+Consequences for the encoding, not yet decided: (a) which voice a
+=<quote>= is in should be explicit (Schmidt's Lex-0 types =<cit>=); (b)
+a citation inside a commentator's quotation is not one of Dyce's
+locations (the tool already ignores it); (c) Dyce's interpolation inside
+a quotation needs its own element or attribute, which the P4 cannot
+supply and a reading of the page can. For the annotation layer, the
+passage note is the record: target (the Globe line), lemma, and notes by
+voice. The record format is to be agreed with Charles; the Hypervariorum
+raises the same question.
