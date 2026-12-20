@@ -1369,9 +1369,12 @@ raises the same question.
 *** Consequences for the strategy (Claude Chat, 2026-12-20)
 From =doc/dyce-headwords/report.org= and the section above.
 
-1. *The reading of the headwords holds.* 1,184 passage notes match on an
-   inverted lemma and 496 on a run-on one; of the 1,754 entries classed
-   as passage notes, none is missing from the cited scene. Classes:
+1. *The reading of the headwords holds.* Reconstructed by the rule, the
+   lemma of 2,020 entries (passage notes and phrase glosses) is found in
+   the cited Globe scene (1,754 passage notes and 266 of the 285 phrase
+   glosses); of the readings by the rule, only the 19 other phrase
+   glosses and 42 dash readings (=unclear=) are found nowhere. (Being found is part of the definition of a passage
+   note, so the evidence is the count, not the class.) Classes:
    1,754 passage notes, 285 phrase glosses, 3,689 word glosses, 248
    cross-references, 148 unclear. The encoding in the Review (entry
    =@type=, the moved-back words as part of the lemma, typed =<cit>=)
