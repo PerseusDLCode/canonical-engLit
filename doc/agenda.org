@@ -294,7 +294,8 @@ entries against the 1904 page images and PDF in =../dyce-witnesses=, to
 estimate the P4's own error rate before trusting it for Onions and
 Abbott.
 
-* TODO Dyce: classify the entries and check their lemmas against the Globe
+* DONE Dyce: classify the entries and check their lemmas against the Globe
+CLOSED: [2026-12-19 Sat]
 DEADLINE: <2026-12-22 Tue>
 :PROPERTIES:
 :CUSTOM_ID: p4/dyce-headword-classes
@@ -348,6 +349,13 @@ match status; the review sheet is ready for Cliff; =data/= unchanged.
 The Globe-lookup code should be reusable by =p4/dyce-verification=,
 which checks all the Shakespeare citations. Topic branch; Cliff reviews.
 Wanted before the group meeting on 2026-12-22.
+
+*Result:* =dyce-headwords= in corpus-tools (branch =dyce-headword-classes=,
+not yet merged); outputs in =doc/dyce-headwords/=. Every entry has a class and
+a match status; =review.tsv= (558 rows) is ready for Cliff's read against the
+page images, which is still to do. Findings in =report.org=: Dyce's line
+numbers often differ from the Globe's (the scene, not the line, is the safe
+unit); =tnk= has no Globe edition.
 
 * TODO Onions: survey the P4, then regenerate
 :PROPERTIES:
