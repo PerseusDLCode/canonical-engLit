@@ -1488,3 +1488,47 @@ Consequences, for the lookup (=p4/dyce-review-verdicts=, part 1):
 
 Verdict: =lemma= (a gloss dash read as inversion); =globe= =aww 2.3.85=;
 notes: also numbering (Cambridge 77).
+
+*** The fallbacks run: what they recover (Claude Code, 2026-12-20)
+The gloss-dash rule, the fallback from a failed dash reading and the lookup
+fallbacks (=p4/dyce-review-verdicts=, part 1) are in =corpus-tools=
+=dyce-headwords= (=01ef412=); outputs regenerated in =doc/dyce-headwords/=
+(=6892f27=), with a =matched_by= column (=lemma=, =headword=, =cambridge=,
+=gloss=, =spelling=). Tests: /aleven/ resolves by its gloss to "eleven" at Globe
+mv 2.2.171 (+23); /amesace/, /cherry-pit/ and /lush/ are gloss dashes and
+=word-gloss=; /advertise/ and /abjects/ stay inversions. The Globe prints
+/amesace/ as /ames-ace/: adjacent Globe words are joined before comparing.
+
+- *Of the 125 =not-found-in-scene=, 81 recovered:* =headword= 54, =cambridge= 24,
+  =gloss= 2 (/aleven/, /throughfare/ "a thoroughfare"), =spelling= 1 (/mopping/
+  for /moping/). 44 remain. Of the 24 Cambridge hits, 14 are at offset 0, most of
+  the rest within 7 lines; the largest, 52, is probably a coincidence.
+- *Of the 148 =unclear=, 40 recovered:* 39 by headword. 108 remain: 98 with no
+  location, 8 with no Globe edition, 3 not found (/moved/, /touse/,
+  /untimeable/). Only the 42 dash entries could be recovered.
+- *Class changes, 50:* unclear to word-gloss 40; phrase-gloss to word-gloss 10
+  (/beadsman, chare, chuck, codpiece, imp1, index1, malt-horse, parlous,
+  tabourines, wall-eyed/). The ten are gloss dashes that the old rule read as
+  inversions with two or more locations. The /amesace/ reading says nothing about
+  how common that is among entries with several locations; this is the first
+  count, and it is for Cliff to check a few against the page.
+
+What the numbers do not show:
+1. *A headword hit in the scene is weak evidence.* 54 of the recoveries are
+   headword hits at any distance from the cited line; the offsets are in
+   =entries.tsv=. A true inversion whose Globe text differs, with a headword
+   that happens to occur in the scene, would be recovered as =word-gloss=. A
+   failed inversion with two or more locations is therefore left a
+   =phrase-gloss= (a first run that recovered those too moved 19 entries, and was
+   withdrawn).
+2. *The gloss is taken whole.* /lush/ "juicy, succulent,---luxuriant" resolves by
+   its headword, not its gloss; splitting the gloss at commas and dashes would
+   recover more and add false hits. Not done.
+3. *Targets of fewer than four letters are not searched*, and fuzzy matching is
+   not used in any fallback: whole words only.
+4. *The ballad in /aleven/ is never used* (parallel usage, the fifth voice).
+
+Open: whether the headword hit in the scene should count when the offset is
+large (the Cambridge-prose offsets of +8 to +23 are real; a hit 50 lines away
+is likelier a coincidence). The verdicts in =review-checked.tsv= (part 2) will
+show how often it is.
