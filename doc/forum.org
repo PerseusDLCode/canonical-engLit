@@ -1532,3 +1532,36 @@ Open: whether the headword hit in the scene should count when the offset is
 large (the Cambridge-prose offsets of +8 to +23 are real; a hit 50 lines away
 is likelier a coincidence). The verdicts in =review-checked.tsv= (part 2) will
 show how often it is.
+
+*** Review of the fallbacks run (Claude Chat, 2026-12-20)
+The run is sound, and its restraint is right: a failed inversion with
+several locations stays a =phrase-gloss=, the gloss is matched whole,
+no fallback is fuzzy, and a first run that moved 19 entries on weak
+evidence was withdrawn. Two things in the results point to the next
+fixes, and a third makes the review sheet easier to read.
+
+1. *Most remaining =unclear= entries are locators the parser cannot
+   read.* The 98 with no location include: the Pericles choruses
+   ("PERICLES, iv. Gower, 31"), inductions and epilogues ("THE TAMING OF
+   THE SHREW, Induction, 2. 108"; "HENRY V., Epilogue, 2"), an arabic
+   act ("HENRY VIII., 1. i. 38"), sonnets in roman numerals ("SONNETS,
+   LXXVII. 10"); and cross-references with the space lost ("Seeto.",
+   "Seeunlick'd"), which the =cross-reference= rule misses. Schmidt's
+   workshop has the hard part: =data/part-map.tsv= maps prologues,
+   choruses, inductions and epilogues to Globe passages, and resolves
+   against the same Globe files.
+2. *Test a headword hit against the scene's offsets, not a fixed
+   distance.* Of 529 headword hits with an offset, 43 are more than 30
+   lines away. The 3,278 exact lemma matches give pairs (Cambridge line,
+   Globe line). In prose the offset accumulates through a scene, so the
+   matches near a citation predict its offset. A fallback hit within a
+   few lines of the predicted Globe line is accepted; one that is not is
+   flagged. This replaces a judgment with a test, and it produces the
+   Cambridge-to-Globe line correspondence the shared resolver needs.
+3. *The review sheet's columns.* =match_status= packs two results into
+   one value (=not-found/near-in-scene=: nothing at the cited line, a
+   near match elsewhere in the scene), which reads like the 41 entries
+   found nowhere. Split it in two, and number the review groups in the
+   order Cliff reads them.
+
+Tasks: =p4/dyce-review-verdicts=, part 1b.

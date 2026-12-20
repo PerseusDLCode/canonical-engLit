@@ -417,6 +417,37 @@ The Globe prints /amesace/ as /ames-ace/ (adjacent words are joined before compa
   (/lush/ "juicy, succulent,---luxuriant" resolved by its headword, not its gloss);
   targets under four letters are not searched.
 
+*1b. Locators, offsets and the sheet* (from Claude Chat's review of the
+fallbacks run, same forum entry). Wanted before the meeting on 2026-12-22.
+1. *Locators.* Read the forms the parser misses: Pericles choruses
+   ("iv. Gower, 31"), inductions, prologues, choruses and epilogues
+   ("Induction, 2. 108", "Epilogue, 2"), arabic acts ("1. i. 38"), and
+   sonnets in roman numerals ("LXXVII. 10"). Map the labelled parts to
+   Globe passages by reusing =../schmidt-lexicon-workshop/data/part-map.tsv=
+   (copy it into =corpus-tools=, extended with Dyce's labels; do not
+   edit the workshop's copy). Treat "See" run onto the next word
+   ("Seeto.") as a cross-reference. Report every locator still unread.
+   Tests (entry ids): =account= (Per. i. Gower, 30), =Alce= (Shr. Induction, 2.
+   108), =bending= (H5 Epilogue, 2), =blanks2= (Sonnet 77.10).
+2. *Offsets by scene.* From the exact lemma matches, build for each
+   scene the pairs (printed line, Globe line). For a fallback hit
+   (=headword=, =cambridge=, =gloss=, =spelling=), predict the Globe line
+   from the nearest pairs in the scene (or offset 0 where there are
+   none) and record =predicted_line= and =residual= (Globe line minus
+   prediction). Accept a hit with |residual| <= 3; flag the rest
+   (=offset-check= in =review.tsv=). Write the pairs to
+   =doc/dyce-headwords/cambridge-globe.tsv= (work, act, scene, printed
+   line, Globe line, entry id); the resolver will use it. Report the
+   distribution of residuals.
+3. *The sheet.* Replace =match_status= in =review.tsv= with two columns,
+   =at_line= and =in_scene= (each =exact=, =near= or =none=), and make
+   =reason= sort in reading order: =1 not found=, =2 sample=,
+   =3 unclear=, =4 offset-check=, =5 near, in scene=, =6 near, at line=.
+   Keep =id= as the key.
+Done when: the tests resolve; the =unclear= count and the locators still
+unread are reported; residuals are recorded and the flagged hits are in
+the sheet; =review.tsv= has the new columns and order. =data/= unchanged.
+
 *2. Verdicts read back.* Cliff reviews in AirTable from =review.csv= and
 exports the reviewed rows to =doc/dyce-headwords/review-checked.tsv=,
 keyed on =id=, with three columns:
