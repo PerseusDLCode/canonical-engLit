@@ -389,6 +389,34 @@ and =report.org=; report how many of the 125 =not-found-in-scene= and
 the 148 =unclear= the fixes recover, by =matched_by=. A quotation from outside Shakespeare
 (the ballad here) is never used for the lookup.
 
+*Result (part 1), 2026-12-20:* =corpus-tools= =01ef412= on =dyce-headword-classes=;
+outputs regenerated in =doc/dyce-headwords/= (canonical-engLit =6892f27=), with a
+=matched_by= column in =entries.tsv= and =review.tsv=. =data/= unchanged. Tests:
+/aleven/ (=gloss=, "eleven", mv 2.2.171, +23), /amesace/, /cherry-pit/, /lush/
+(gloss dash, class =word-gloss=, =headword=), /advertise/ (still an inversion).
+The Globe prints /amesace/ as /ames-ace/ (adjacent words are joined before comparing).
+- *Of the 125 not-found-in-scene, 81 recovered, 44 remain:* =headword= 54,
+  =cambridge= 24 (14 at offset 0; the rest within 7 lines but for 13, 17 and 52,
+  the last probably a coincidence), =gloss= 2 (/aleven/ +23, /throughfare/ +2),
+  =spelling= 1 (/mopping/ -> /moping/, +2). The =not-found-in-scene= rows in
+  =review.tsv= fall from 83 to 41.
+- *Of the 148 unclear, 40 recovered, 108 remain:* 39 by =headword=, one with no
+  match. The 108 are 98 with no location, 8 with no Globe edition, and 3 not
+  found (/moved/, /touse/, /untimeable/). Only the 42 dash entries were
+  recoverable.
+- *Class changes, 50:* unclear -> word-gloss 40; phrase-gloss -> word-gloss 10
+  (/beadsman, chare, chuck, codpiece, imp1, index1, malt-horse, parlous,
+  tabourines, wall-eyed/): gloss dashes that the old rule read as inversions with
+  two or more locations. /chuck/ (7 locations) has no headword hit in the scene.
+  Check a few of these ten against the page.
+- *Choices the task did not specify:* a failed inversion with two or more
+  locations is not recovered by the headword (a hit in the scene is too weak
+  against a reading several citations share), so those stay =phrase-gloss=; a
+  headword hit anywhere in the scene counts, so the 54 =headword= recoveries need
+  the offset checked; the gloss is taken whole, not split at commas or dashes
+  (/lush/ "juicy, succulent,---luxuriant" resolved by its headword, not its gloss);
+  targets under four letters are not searched.
+
 *2. Verdicts read back.* Cliff reviews in AirTable from =review.csv= and
 exports the reviewed rows to =doc/dyce-headwords/review-checked.tsv=,
 keyed on =id=, with three columns:
