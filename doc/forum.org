@@ -1295,13 +1295,15 @@ beyond the lemma and its location (=doc/dyce-headwords/=):
 3. =Mortimer.=, 1 Henry IV i. 3. 144. Lemma /Trembling even at the name of
    Mortimer. Wor. I cannot blame him ... blood?/ (the colon is inside the
    speech). The body is Courtenay, vol. i p. 92, and inside his
-   quotation is Dyce's own interpolation, /[Note. Malone and others have
-   fallen into the same error]/.
+   quotation is an interpolation, /[Note. Malone and others have
+   fallen into the same error]/, by Dyce or by the 1904 adapter (see
+   the Prefatory Note, below).
 
-So there are at least three voices in one entry: Shakespeare's words
+So there are at least four voices in one entry: Shakespeare's words
 (the lemma), a named commentator's quoted words (which may themselves
-quote and cite), and Dyce's own comment, which can sit outside a
-quotation or inside one. The P4 puts the second and third both in
+quote and cite), Dyce's own comment, and the 1904 adapter's (below). Any
+of the last two can sit outside a quotation or inside one. The P4 puts the
+commentator and whatever is interpolated into his quotation both in
 =<cit><quote>=, and tags the commentator with =<author corresp>= only
 (=#courtenay= occurs twice).
 
@@ -1311,14 +1313,45 @@ pages): 1,813 entries quote a named commentator or editor in a =<cit>=
 in 295 the quotation has square brackets; in only 2 is a bracketed
 /Note/ present. Square brackets are also Dyce's and the quoted
 authors' ordinary device for their own insertions and emendations, so 295
-is an upper bound on Dyce-inside-a-quotation.
+is an upper bound on interpolations inside a quotation.
+
+The Prefatory Note (image 0011 of =../dyce-witnesses=; Cliff pointed
+to it, 2026-12-20) says what the 1904 text is: /Adapted for reference
+to the Cambridge Text/ (title page; Boston, Dana Estes). Dyce's
+Shakespeare references were only to volume and page of his own edition;
+for them the adapter substituted /act, scene, and line (Cambridge
+numbering)/, or poem title and line. References to the Cambridge text are
+/inserted when the word defined ... varies from Dyce's text/ (the
+parenthetical /(close, Cambridge)/ in the entries), and where Dyce referred
+to his notes for an explanation /the information in the notes has been
+transferred to the Glossary/. Three consequences:
+
+1. *The citation numbers are not Dyce's and not the Globe's.* They are
+   Cambridge numbering, supplied by the adapter. Against the Globe, lemmas
+   found in verse lines agree with the printed line number within two lines
+   77% of the time and those in prose lines 43% (2,411 and 1,812 entries
+   whose words were found, any class; =doc/dyce-headwords/report.org=); the plays that agree worst are the
+   prose-heavy ones. That fits two editions that count prose by their own
+   printed lines. It does not explain every offset (verse also drifts), and
+   the Cambridge-to-Globe correspondence has not been established. The
+   citation resolver (=p4/dyce-verification=) should treat the Cambridge
+   number as the source's and the Globe scene as the safe target.
+2. *The passage notes are Dyce's notes on the plays, moved into the
+   glossary by the adapter.* That is why a glossary has entries with the
+   shape of variorum notes, and why they are annotations on the text.
+3. *There is an adapter's voice.* The Cambridge readings, and possibly
+   bracketed insertions such as /[Note. ...]/, are not Dyce's. The note
+   says there are /no changes or additions except as follows/, so these
+   are listed, and a reading of the page can attribute them. Where a word
+   differs from the Globe in an entry that mentions /Cambridge/, the page
+   already records a variant (the tool's cue =cambridge-reading=).
 
 Consequences for the encoding, not yet decided: (a) which voice a
 =<quote>= is in should be explicit (Schmidt's Lex-0 types =<cit>=); (b)
 a citation inside a commentator's quotation is not one of Dyce's
-locations (the tool already ignores it); (c) Dyce's interpolation inside
-a quotation needs its own element or attribute, which the P4 cannot
-supply and a reading of the page can. For the annotation layer, the
+locations (the tool already ignores it); (c) an interpolation inside
+a quotation, whoever made it, needs its own element or attribute, which the
+P4 cannot supply and a reading of the page can. For the annotation layer, the
 passage note is the record: target (the Globe line), lemma, and notes by
 voice. The record format is to be agreed with Charles; the Hypervariorum
 raises the same question.
