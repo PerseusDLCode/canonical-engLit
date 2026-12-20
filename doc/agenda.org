@@ -376,10 +376,17 @@ order, and record which matched in a new column =matched_by=:
   first citation, when it is three words or fewer (/aleven/ -> "eleven");
 - the headword in normalized early spelling (/u/~/v/, /i/~/j/, final
   /-e/ dropped, doubled consonants single).
-Test: /aleven/ must resolve to "eleven" at Globe mv 2.2.171, offset
+Before any fallback, two fixes from /amesace/ (same forum entry): a
+dash whose preceding text is a gloss (roman, not in =<quote>=) and whose
+following text begins in lowercase without a =<quote>= is a gloss dash,
+not an inversion; and when a dash reading is not found, try the headword
+and then the fallbacks above before classing the entry =unclear=.
+Tests: /amesace/ must resolve by its headword to Globe aww 2.3.85 (the
+Globe prints /ames-ace/), class =word-gloss=; /aleven/ must resolve to
+"eleven" at Globe mv 2.2.171, offset
 +23, =matched_by= =gloss=. Regenerate =entries.tsv=, =review.tsv=
-and =report.org=; report how many of the 125 =not-found-in-scene= the
-fallback recovers, by =matched_by=. A quotation from outside Shakespeare
+and =report.org=; report how many of the 125 =not-found-in-scene= and
+the 148 =unclear= the fixes recover, by =matched_by=. A quotation from outside Shakespeare
 (the ballad here) is never used for the lookup.
 
 *2. Verdicts read back.* Cliff reviews in AirTable from =review.csv= and

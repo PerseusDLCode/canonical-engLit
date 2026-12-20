@@ -1453,3 +1453,38 @@ Consequences:
    the 1904 adapter.
 3. *Verdicts in a fixed vocabulary*, so that the review can be read back
    by program (=p4/dyce-review-verdicts=).
+
+*** Reading the review sheet: /amesace/ (Cliff and Claude Chat, 2026-12-20)
+An =unclear= row. The entry is a plain word gloss: /amesace/ "both
+aces,---the lowest throw upon the dice", All's Well ii. 3. 77. It glosses
+Lafeu's "I had rather be in this choice than throw ames-ace for my life"
+(Globe 2.3.84--85; /ames-ace/ on 85; Cambridge 77, a prose offset of +8).
+
+- *Why the tool missed it.* The dash is not the index inversion. Dyce
+  also uses a dash inside a gloss, between a first gloss and a fuller or
+  more specific one: "both aces,---the lowest throw upon the dice". The
+  tool read it as an inversion and built the lemma "the lowest throw upon
+  the dice amesace both aces", which is nowhere in the scene; and, the
+  dash reading having failed with one location, it classed the entry
+  =unclear= without trying the headword, which the Globe prints (as
+  /ames-ace/) eight lines from the cited one.
+- *How common.* Of the 42 =unclear= entries with a dash reading, 23
+  have lowercase text after the dash and no =<quote>= (/cherry-pit/ "a
+  game,---the pitching of cherry-stones ...", /lush/ "juicy,
+  succulent,---luxuriant", /hurtling/, /half-caps/, /gennets/); a few more
+  among the rest are the same (/fustilarian/, /measles/, /moon-calf/).
+
+Consequences, for the lookup (=p4/dyce-review-verdicts=, part 1):
+1. *A gloss dash is not an inversion.* The dash is a gloss dash when
+   the text between the headword and the dash is a gloss (roman, not in
+   =<quote>=) rather than empty or Shakespeare's words, and the text
+   after it begins in lowercase and has no =<quote>=. In inversion the
+   words after the dash begin the Shakespeare phrase (/The queen's/,
+   /To one that/, /A/), and the dash follows the headword or the
+   Shakespeare words run on from it.
+2. *A failed reading falls back.* When a dash reading is not found, try
+   the headword, then the fallbacks (Cambridge reading, gloss, early
+   spellings), before classing an entry =unclear=.
+
+Verdict: =lemma= (a gloss dash read as inversion); =globe= =aww 2.3.85=;
+notes: also numbering (Cambridge 77).
