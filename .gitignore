@@ -166,3 +166,5 @@ cython_debug/
 .DS_Store
 *.*~
 *~
+# page crops made by corpus-tools dyce-headwords; regenerable
+doc/dyce-headwords/crops/

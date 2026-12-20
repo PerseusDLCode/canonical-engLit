@@ -364,7 +364,9 @@ unit); =tnk= has no Globe edition.
 :SOURCE: chat/2026-12-19
 :DEPENDS: p4/dyce-revisions, p4/lexicon-citation-scheme
 :END:
-Reuse the =p4-lexicon= converter. First a survey, no code: entities,
+Reuse the =p4-lexicon= converter. First read the preface and
+front matter: which edition and numbering do the citations follow
+(=#p4/dyce-headwords=, Consequences for the strategy)? Then a survey, no code: entities,
 elements and attributes of the Onions P4 against the converter's rules
 (it raises on anything without one), and the known =<cit>=/=<bibl>=
 damage in the P5 (=#process/regenerate-from-p4=). Expect new

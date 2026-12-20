@@ -1365,3 +1365,48 @@ P4 cannot supply and a reading of the page can. For the annotation layer, the
 passage note is the record: target (the Globe line), lemma, and notes by
 voice. The record format is to be agreed with Charles; the Hypervariorum
 raises the same question.
+
+*** Consequences for the strategy (Claude Chat, 2026-12-20)
+From =doc/dyce-headwords/report.org= and the section above.
+
+1. *The reading of the headwords holds.* 1,184 passage notes match on an
+   inverted lemma and 496 on a run-on one; of the 1,754 entries classed
+   as passage notes, none is missing from the cited scene. Classes:
+   1,754 passage notes, 285 phrase glosses, 3,689 word glosses, 248
+   cross-references, 148 unclear. The encoding in the Review (entry
+   =@type=, the moved-back words as part of the lemma, typed =<cit>=)
+   can be designed on this footing.
+2. *Read the front matter before building a resolver.* Dyce's numbers
+   are the 1904 adapter's, in Cambridge numbering. Nearly all-verse works
+   agree with the Globe almost exactly (John, Richard II, 1 and 3 Henry
+   VI, Titus, the poems); prose-heavy ones drift upward (median Globe
+   minus printed: Wiv. +9.5, TN +9), which fits two editions that number
+   verse alike and count prose by their own printed lines. Every
+   reference work may cite a different edition: Schmidt cites the Globe;
+   Onions's and Abbott's prefaces are to be read before their citations
+   are resolved; Furness numbers his own text. This is now the first step
+   of =p4/onions= and of any resolver task.
+3. *Resolve by the words; treat the line number as a hint.* Text matched
+   within the cited scene succeeded where the numbers did not, as in
+   Schmidt's resolver. The shared component is one resolver in
+   =corpus-tools=: given work, act, scene, an approximate line and the
+   quoted words, return the Globe line or lines, with the printed
+   reference kept as the source's. Dyce, Onions, Abbott and the
+   Hypervariorum need it; =p4/dyce-verification= builds it from the
+   Globe lookup in =dyce-headwords=. The per-entry offsets already
+   recorded give, scene by scene, a Cambridge-to-Globe correspondence.
+4. *The source is the 1904 adaptation.* The TEI header's =sourceDesc=
+   and the CTS metadata should name the Dana Estes text, "adapted for
+   reference to the Cambridge Text", not Dyce's Glossary as such. The
+   =<cit>= typing needs four voices: Shakespeare, Dyce, a quoted
+   commentator, the adapter. Attributing the 295 bracketed insertions
+   inside quotations needs the pages and is deferred.
+5. *The commentators are shared with the Hypervariorum.* 1,813 entries
+   quote Johnson (439), Steevens (408), Malone (293) and others, who are
+   Furness's sources too. The authority list for =<author corresp>=
+   (=p4/author-authority-list=) belongs to both projects, and Dyce's
+   passage notes are a commentary on the Globe in their own right.
+
+Before the meeting on 2026-12-22, Cliff reads from =review.tsv= the 83
+entries not found in the cited scene, the 40-row sample and a dozen of
+the 148 unclear; the 279 near matches can wait.
