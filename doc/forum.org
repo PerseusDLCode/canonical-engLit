@@ -1492,21 +1492,21 @@ notes: also numbering (Cambridge 77).
 *** The fallbacks run: what they recover (Claude Code, 2026-12-20)
 The gloss-dash rule, the fallback from a failed dash reading and the lookup
 fallbacks (=p4/dyce-review-verdicts=, part 1) are in =corpus-tools=
-=dyce-headwords= (=01ef412=); outputs regenerated in =doc/dyce-headwords/=
-(=6892f27=), with a =matched_by= column (=lemma=, =headword=, =cambridge=,
+=dyce-headwords= (=e646979=); outputs regenerated in =doc/dyce-headwords/=
+(regenerated after =6892f27=), with a =matched_by= column (=lemma=, =headword=, =cambridge=,
 =gloss=, =spelling=). Tests: /aleven/ resolves by its gloss to "eleven" at Globe
 mv 2.2.171 (+23); /amesace/, /cherry-pit/ and /lush/ are gloss dashes and
 =word-gloss=; /advertise/ and /abjects/ stay inversions. The Globe prints
 /amesace/ as /ames-ace/: adjacent Globe words are joined before comparing.
 
-- *Of the 125 =not-found-in-scene=, 81 recovered:* =headword= 54, =cambridge= 24,
+- *Of the 125 =not-found-in-scene=, 87 recovered:* =headword= 54, =cambridge= 24,
   =gloss= 2 (/aleven/, /throughfare/ "a thoroughfare"), =spelling= 1 (/mopping/
-  for /moping/). 44 remain. Of the 24 Cambridge hits, 14 are at offset 0, most of
+  for /moping/), =gloss-part= 6 (see 2 below). 38 remain. Of the 24 Cambridge hits, 14 are at offset 0, most of
   the rest within 7 lines; the largest, 52, is probably a coincidence.
-- *Of the 148 =unclear=, 40 recovered:* 39 by headword. 108 remain: 98 with no
-  location, 8 with no Globe edition, 3 not found (/moved/, /touse/,
-  /untimeable/). Only the 42 dash entries could be recovered.
-- *Class changes, 50:* unclear to word-gloss 40; phrase-gloss to word-gloss 10
+- *Of the 148 =unclear=, 41 recovered:* 39 by headword, 1 by =gloss-part=
+  (/untimeable/). 107 remain: 98 with no location, 8 with no Globe edition, 2 not
+  found (/moved/, /touse/). Only the 42 dash entries could be recovered.
+- *Class changes, 51:* unclear to word-gloss 41; phrase-gloss to word-gloss 10
   (/beadsman, chare, chuck, codpiece, imp1, index1, malt-horse, parlous,
   tabourines, wall-eyed/). The ten are gloss dashes that the old rule read as
   inversions with two or more locations. The /amesace/ reading says nothing about
@@ -1521,9 +1521,14 @@ What the numbers do not show:
    failed inversion with two or more locations is therefore left a
    =phrase-gloss= (a first run that recovered those too moved 19 entries, and was
    withdrawn).
-2. *The gloss is taken whole.* /lush/ "juicy, succulent,---luxuriant" resolves by
-   its headword, not its gloss; splitting the gloss at commas and dashes would
-   recover more and add false hits. Not done.
+2. *Splitting the gloss recovers little.* The gloss is tried whole, then split at
+   commas, semicolons, dashes and /or/ (=gloss-part=). It adds 6 entries (/fixure,
+   lieger, marish, cyprus, haviour, untimeable/). Four are headword variants the
+   spelling rule does not cover (/fixure/ for /fixture/, /lieger/ for /leiger/,
+   /cyprus/ for /cypress/, /untimeable/ for /untuneable/); /marish/ -> "nourish"
+   and /haviour/ -> "behaviour" (-23) are doubtful. A looser spelling rule would
+   recover the four more honestly; not written. /lush/ already resolved by its
+   headword.
 3. *Targets of fewer than four letters are not searched*, and fuzzy matching is
    not used in any fallback: whole words only.
 4. *The ballad in /aleven/ is never used* (parallel usage, the fifth voice).
