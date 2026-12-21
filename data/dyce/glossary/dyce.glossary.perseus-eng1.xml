@@ -99,7 +99,7 @@
     	Revision 1.5  2009/05/27 16:11:33  rsingh04
     	added/fixed cvs log keyword
 </change>
-      <change>Regenerated 2026-12-19 from Renaissance/Dyce/copyright/dyce.xml (sha256 06c290d0cbcb1b3a) by corpus-tools p4-lexicon, commit f2c99d7. Generated file: change the converter or its inputs, not this file.</change>
+      <change>Regenerated 2026-12-21 from Renaissance/Dyce/copyright/dyce.xml (sha256 06c290d0cbcb1b3a) by corpus-tools p4-lexicon, commit e3b5bd4. Generated file: change the converter or its inputs, not this file.</change>
     </revisionDesc>
   </teiHeader>
   <text xml:lang="eng">
@@ -472,7 +472,7 @@
        <entryFree n="across" xml:id="across"><orth>across</orth> —<quote>Good
          faith.</quote> See <mentioned>break cross.</mentioned>
        </entryFree>
-       <entryFree n="action-taking . . ." xml:id="action-taking-.-.-.">
+       <entryFree n="action-taking . . ." xml:id="action-taking">
         <orth>action-taking . . .</orth>
         <cit>
          <quote>rogue,</quote>
@@ -1690,7 +1690,7 @@
          <bibl> SONNETS, cli. 3.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="amort." xml:id="amort."><orth>amort.</orth> See <mentioned>all
+       <entryFree n="amort." xml:id="amort"><orth>amort.</orth> See <mentioned>all
          amort.</mentioned>
        </entryFree>
        <entryFree n="anatomy1" xml:id="anatomy1"><orth>anatomy</orth> a skeleton: <cit>
@@ -7762,7 +7762,7 @@
        <entryFree n="carlot" xml:id="carlot"><orth>carlot</orth> the same in signification as <hi rend="ital">carl,</hi><bibl n="shak. ayl 3.5">
          AS YOU LIKE IT, iii. 5. 107.</bibl>
        </entryFree>
-       <entryFree n="carnations." xml:id="carnations."><orth>carnations.</orth> See <mentioned>gillyvors,</mentioned> etc. </entryFree>
+       <entryFree n="carnations." xml:id="carnations"><orth>carnations.</orth> See <mentioned>gillyvors,</mentioned> etc. </entryFree>
        <entryFree n="carpet" xml:id="carpet"><orth>carpet</orth><cit>
          <quote>consideration—Knight dubbed . . . on,</quote>
          <bibl n="shak. tn 3.4"> TWELFTH NIGHT, iii. 4. 225.</bibl>
@@ -9883,7 +9883,7 @@
         signify the same thing, viz., to <quote>hit the mark.</quote>
         <pb n="1.143"/>
        </entryFree>
-       <entryFree n="clouted." xml:id="clouted."><orth>clouted.</orth> See<mentioned>brogues,</mentioned> etc. </entryFree>
+       <entryFree n="clouted." xml:id="clouted"><orth>clouted.</orth> See<mentioned>brogues,</mentioned> etc. </entryFree>
        <entryFree n="cloy" xml:id="cloy"><orth>cloy</orth> to claw, to stroke with a claw: <cit>
          <quote>cloys his beak,</quote>
          <bibl n="shak. cym 5.4"> CYMBELINE, v. 4. 118.</bibl>
@@ -10376,7 +10376,7 @@
          <bibl n="shak. cym 2.4"> CYMBELINE, ii. 4. 133.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="columbines." xml:id="columbines."><orth>columbines.</orth> See <mentioned>fennel for you,</mentioned> etc. </entryFree>
+       <entryFree n="columbines." xml:id="columbines"><orth>columbines.</orth> See <mentioned>fennel for you,</mentioned> etc. </entryFree>
        <entryFree n="co-mart" xml:id="co-mart"><orth>co-mart</orth> (<cit>
          <quote>covenant,</quote>
          <bibl>Cambridge</bibl>
@@ -11791,7 +11791,7 @@
        </entryFree>
        <entryFree n="conveyers" xml:id="conveyers"><orth>conveyers</orth> jugglers, tricksters, defrauders,<bibl n="shak. r2 4.1"> RICHARD II., iv. 1. 317.</bibl>
        </entryFree>
-       <entryFree n="convicted." xml:id="convicted."><orth>convicted.</orth> See second <hi rend="ital">convent.</hi>
+       <entryFree n="convicted." xml:id="convicted"><orth>convicted.</orth> See second <hi rend="ital">convent.</hi>
        </entryFree>
        <entryFree n="convince1" xml:id="convince1"><orth>convince</orth> to conquer, to overcome: <cit>
          <quote>The holy suit which fain it would convince</quote>
@@ -12156,7 +12156,7 @@
         women's matters. See the letter of an imaginary lady in <title>The
          Spectator,</title> No. 482.) <pb n="1.174"/>
        </entryFree>
-       <entryFree n="Cotsall." xml:id="Cotsall."><orth>Cotsall.</orth> See next article. </entryFree>
+       <entryFree n="Cotsall." xml:id="Cotsall"><orth>Cotsall.</orth> See next article. </entryFree>
        <entryFree n="Cotsol'" xml:id="Cotsol"><orth>Cotsol'</orth> Cotswold Downs in Gloucestershire,
         celebrated for rural sports of all kinds: <cit>
          <quote>I heard say he was outrun on Cotsol'</quote>
@@ -12178,7 +12178,7 @@
          <quote>Cotswold,</quote>
          <bibl>Cambridge</bibl>
         </cit>) </entryFree>
-       <entryFree n="Cotswold." xml:id="Cotswold."><orth>Cotswold.</orth> See preceding article. </entryFree>
+       <entryFree n="Cotswold." xml:id="Cotswold"><orth>Cotswold.</orth> See preceding article. </entryFree>
        <entryFree n="coucheth" xml:id="coucheth"><orth>coucheth</orth><cit>
          <quote>the fowl,</quote>
          <bibl n="shak. luc">THE RAPE OF LUCRECE, 507.</bibl>
@@ -12352,7 +12352,7 @@
          <bibl n="shak. wiv 3.3.67"> THE MERRY WIVES OF WINDSOR, iii. 3.
           67.</bibl>
         </cit> The gate of the Counter-prison in London (not, as Nares in his <title>Gloss.</title> supposes, a place in Windsor), </entryFree>
-       <entryFree n="counterpoints." xml:id="counterpoints."><orth>counterpoints.</orth> See <hi rend="ital">arras-counterpoints.</hi>
+       <entryFree n="counterpoints." xml:id="counterpoints"><orth>counterpoints.</orth> See <hi rend="ital">arras-counterpoints.</hi>
        </entryFree>
        <entryFree n="county" xml:id="county"><orth>county</orth> a count, a nobleman in general,<bibl n="shak. mv 1.2"> THE MERCHANT OF VENICE, i. 2.
          40</bibl>;<bibl n="shak. aww 3.7.22"> ALL'S WELL THAT ENDS
@@ -12487,7 +12487,7 @@
          <quote>cousins</quote>
          <bibl n="shak. r3 2.2.8"> RICHARD III., ii. 2. 8.</bibl>
         </cit>(grandchildren) </entryFree>
-       <entryFree n="covenant." xml:id="covenant."><orth>covenant.</orth> See <mentioned>co-mart.</mentioned>
+       <entryFree n="covenant." xml:id="covenant"><orth>covenant.</orth> See <mentioned>co-mart.</mentioned>
        </entryFree>
        <entryFree n="covent" xml:id="covent"><orth>covent</orth> a convent (<mentioned>covent</mentioned> is a very old form of the word <mentioned>convent</mentioned>),<bibl n="shak. mm 4.3.125"> MEASURE FOR
          MEASURE, iv. 3. 125</bibl>;<bibl n="shak. h8 4.2.19"> HENRY
@@ -12569,8 +12569,8 @@
          <bibl n="shak. cor 5.1"> CORIOLANUS, v. 1. 6.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="coystrill." xml:id="coystrill."><orth>coystrill.</orth> See coistrel. </entryFree>
-       <entryFree n="cozen-germans." xml:id="cozen-germans."><orth>cozen-germans.</orth> See <hi rend="ital">duke de Jarmany—a.</hi>
+       <entryFree n="coystrill." xml:id="coystrill"><orth>coystrill.</orth> See coistrel. </entryFree>
+       <entryFree n="cozen-germans." xml:id="cozen-germans"><orth>cozen-germans.</orth> See <hi rend="ital">duke de Jarmany—a.</hi>
        </entryFree>
        <entryFree n="coziers'" xml:id="coziers"><orth>coziers'</orth> (<cit>
          <quote>cosiers,</quote>
@@ -14455,7 +14455,7 @@
        </entryFree>
        <entryFree n="demuring" xml:id="demuring"><orth>demuring</orth> looking demurely,<bibl n="shak. ant 4.15"> ANTONY AND CLEOPATRA, iv. 15. 29.</bibl>
        </entryFree>
-       <entryFree n="den." xml:id="den."><orth>den.</orth> See <mentioned>god-den</mentioned> and <mentioned>good den.</mentioned>
+       <entryFree n="den." xml:id="den"><orth>den.</orth> See <mentioned>god-den</mentioned> and <mentioned>good den.</mentioned>
        </entryFree>
        <entryFree n="denay" xml:id="denay"><orth>denay</orth> a denial,<bibl n="shak. tn 2.4"> TWELFTH NIGHT, ii. 4. 123</bibl> (
          <quote>Of milde <mentioned>denaies,</mentioned>
@@ -19080,7 +19080,7 @@
          <quote>of warrant—A,</quote>
          <bibl n="shak. ham 2.1"> HAMLET, ii. 1. 38.</bibl>
         </cit> A warranted, sanctioned, or approved artifice or device. </entryFree>
-       <entryFree n="fetch'd." xml:id="fetchd."><orth>fetch'd.</orth> See<mentioned>fet.</mentioned>
+       <entryFree n="fetch'd." xml:id="fetchd"><orth>fetch'd.</orth> See<mentioned>fet.</mentioned>
        </entryFree>
        <entryFree n="fettle" xml:id="fettle"><orth>fettle</orth> to prepare, to put in order, to get ready
          (<cit>
@@ -19254,7 +19254,7 @@
         </cit>
         <pb n="1.276"/>
        </entryFree>
-       <entryFree n="figo." xml:id="figo."><orth>figo.</orth> See <mentioned>fico.</mentioned>
+       <entryFree n="figo." xml:id="figo"><orth>figo.</orth> See <mentioned>fico.</mentioned>
        </entryFree>
        <entryFree n="figs" xml:id="figs"><orth>figs</orth> —<cit>
          <quote>I love long life better than,</quote>
@@ -19536,7 +19536,7 @@
          <quote>Perhaps a joke was here intended. <mentioned>Fishmonger</mentioned> was a cant term for a wencher</quote>
          <bibl>(<author corresp="#malone">MALONE</author>)</bibl>
         </cit> . </entryFree>
-       <entryFree n="fisnomy." xml:id="fisnomy."><orth>fisnomy.</orth> See<mentioned>phisnomy.</mentioned>
+       <entryFree n="fisnomy." xml:id="fisnomy"><orth>fisnomy.</orth> See<mentioned>phisnomy.</mentioned>
        </entryFree>
        <entryFree n="fit" xml:id="fit"><orth>fit</orth><cit>
          <quote>or two o' the face—A,</quote>
@@ -21289,7 +21289,7 @@
        </entryFree>
        <entryFree n="full-fortuned" xml:id="full-fortuned"><orth>full-fortuned</orth> <bibl n="shak. ant 4.15">ANTONY AND CLEOPATRA, iv. 15. 24.</bibl>
         Compare the preceding article. </entryFree>
-       <entryFree n="fullam." xml:id="fullam."><orth>fullam.</orth> See<mentioned>gourd
+       <entryFree n="fullam." xml:id="fullam"><orth>fullam.</orth> See<mentioned>gourd
          and fullam.</mentioned>
         <pb n="1.305"/>
        </entryFree>
@@ -22358,7 +22358,7 @@
          <bibl n="shak. jn 2.1"> KING JOHN, ii. 1. 350.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="glose." xml:id="glose."><orth>glose.</orth> See second <mentioned>gloze.</mentioned>
+       <entryFree n="glose." xml:id="glose"><orth>glose.</orth> See second <mentioned>gloze.</mentioned>
        </entryFree>
        <entryFree n="Gloucester" xml:id="Gloucester"><orth>Gloucester</orth><cit>
          <quote>with these letters—Go you before to,</quote>
@@ -22773,7 +22773,7 @@
        </entryFree>
        <entryFree n="good-jer" xml:id="good-jer"><orth>good-jer</orth> a corruption of <mentioned>goujeer</mentioned> (which see),<bibl n="shak. wiv 1.4.110"> THE MERRY WIVES OF WINDSOR, i. 4. 110.</bibl>
        </entryFree>
-       <entryFree n="Good-nights." xml:id="Good-nights."><orth>Good-nights.</orth> See <mentioned>Fancies,</mentioned> etc. </entryFree>
+       <entryFree n="Good-nights." xml:id="Good-nights"><orth>Good-nights.</orth> See <mentioned>Fancies,</mentioned> etc. </entryFree>
        <entryFree n="good-year" xml:id="good-year"><orth>good-year</orth> a corruption of <mentioned>goujeer</mentioned> (which see): <cit>
          <quote>What the good-year!</quote>
          <bibl n="shak. ado 1.3.1"> MUCH ADO ABOUT NOTHING, i. 3.
@@ -23867,7 +23867,7 @@
        <entryFree n="half-faced2" xml:id="half-faced2"><orth>half-faced</orth> <quote>sun—Our.</quote> See <mentioned>sun—Our
         half-faced.</mentioned>
        </entryFree>
-       <entryFree n="half-kirtles." xml:id="half-kirtles."><orth>half-kirtles.</orth> See <mentioned>kirtle.</mentioned>
+       <entryFree n="half-kirtles." xml:id="half-kirtles"><orth>half-kirtles.</orth> See <mentioned>kirtle.</mentioned>
        </entryFree>
        <entryFree n="halfpence" xml:id="halfpence"><orth>halfpence</orth> —<cit>
          <quote>She tore the letter into a thousand,</quote>
@@ -25228,7 +25228,7 @@
           27.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="holidame." xml:id="holidame."><orth>holidame.</orth> See <mentioned>halidom.</mentioned>
+       <entryFree n="holidame." xml:id="holidame"><orth>holidame.</orth> See <mentioned>halidom.</mentioned>
        </entryFree>
        <entryFree n="holland" xml:id="holland"><orth>holland</orth><cit>
          <quote>of eight shillings an ell,</quote>
@@ -26038,7 +26038,7 @@
          <bibl n="shak. son 13.10">SONNETS, xiii. 10.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="huswife." xml:id="huswife."><orth>huswife.</orth> See<mentioned>housewife.</mentioned>
+       <entryFree n="huswife." xml:id="huswife"><orth>huswife.</orth> See<mentioned>housewife.</mentioned>
        </entryFree>
        <entryFree n="hyen" xml:id="hyen"><orth>hyen</orth> a hyena,<bibl n="shak. ayl 4.1.138"> AS YOU LIKE IT, iv. 1. 138.</bibl>
        </entryFree>
@@ -26154,10 +26154,10 @@
          <bibl>(<author corresp="#heath">HEATH</author>)</bibl>
         </cit>
        </entryFree>
-       <entryFree n="ild." xml:id="ild."><orth>ild.</orth> See<mentioned>God ild
+       <entryFree n="ild." xml:id="ild"><orth>ild.</orth> See<mentioned>God ild
          you.</mentioned>
        </entryFree>
-       <entryFree n="Ilion." xml:id="Ilion."><orth>Ilion.</orth> See the next article. </entryFree>
+       <entryFree n="Ilion." xml:id="Ilion"><orth>Ilion.</orth> See the next article. </entryFree>
        <entryFree n="Ilium" xml:id="Ilium"><orth>Ilium</orth><cit>
          <quote>and where she resides—Between our,</quote>
          <bibl n="shak. tro 1.1.100"> TROILUS AND CRESSIDA, i. 1.
@@ -26639,7 +26639,7 @@
          <bibl n="shak. 2h4 1.3.14">2 HENRY IV., i. 3. 14.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="inch." xml:id="inch."><orth>inch.</orth> See <mentioned>Colme's-inch—Saint.</mentioned>
+       <entryFree n="inch." xml:id="inch"><orth>inch.</orth> See <mentioned>Colme's-inch—Saint.</mentioned>
        </entryFree>
        <entryFree n="inch-meal" xml:id="inch-meal"><orth>inch-meal</orth> —<cit>
          <quote>By,</quote>
@@ -27181,7 +27181,7 @@
         </cit>
         <pb n="1.386"/>
        </entryFree>
-       <entryFree n="insconce." xml:id="insconce."><orth>insconce.</orth> See first <mentioned>ensconce.</mentioned>
+       <entryFree n="insconce." xml:id="insconce"><orth>insconce.</orth> See first <mentioned>ensconce.</mentioned>
        </entryFree>
        <entryFree n="insculp'd" xml:id="insculpd"><orth>insculp'd</orth><cit>
          <quote>upon—The figure of an angel Stamped in gold, but that's,</quote>
@@ -27316,7 +27316,7 @@
          <bibl n="shak. ven 222">VENUS AND ADONIS, 222.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="intenible." xml:id="intenible."><orth>intenible.</orth> See <mentioned>captious and intenible sieve.</mentioned>
+       <entryFree n="intenible." xml:id="intenible"><orth>intenible.</orth> See <mentioned>captious and intenible sieve.</mentioned>
        </entryFree>
        <entryFree n="intention" xml:id="intention"><orth>intention</orth> eagerness of attention or of desire:
          <cit>
@@ -28732,7 +28732,7 @@
          <bibl n="shak. r2 3.4.46"> RICHARD II., iii. 4. 46.</bibl>
         </cit> See <mentioned>curious-knotted garden.</mentioned>
        </entryFree>
-       <entryFree n="knotty-pated." xml:id="knotty-pated."><orth>knotty-pated.</orth> See <mentioned>not-pated.</mentioned>
+       <entryFree n="knotty-pated." xml:id="knotty-pated"><orth>knotty-pated.</orth> See <mentioned>not-pated.</mentioned>
        </entryFree>
        <entryFree n="knowledge!" xml:id="knowledge"><orth>knowledge!</orth> —<cit>
          <quote>Alack, for lesser,</quote>
@@ -28874,9 +28874,9 @@
        </entryFree>
        <entryFree n="lag-end" xml:id="lag-end"><orth>lag-end</orth> the latter end, <bibl n="shak. 1h4 5.1.24">1 HENRY IV., v. 1. 24</bibl>;<bibl n="shak. h8 1.3.35"> HENRY VIII., i. 3. 35.</bibl>
        </entryFree>
-       <entryFree n="laid." xml:id="laid."><orth>laid.</orth> See the second <mentioned>lay.</mentioned>
+       <entryFree n="laid." xml:id="laid"><orth>laid.</orth> See the second <mentioned>lay.</mentioned>
        </entryFree>
-       <entryFree n="lakin." xml:id="lakin."><orth>lakin.</orth> See <mentioned>by 'r
+       <entryFree n="lakin." xml:id="lakin"><orth>lakin.</orth> See <mentioned>by 'r
          lakin.</mentioned>
        </entryFree>
        <entryFree n="laming" xml:id="laming"><orth>laming</orth><cit>
@@ -28923,7 +28923,7 @@
          <bibl n="shak. lr 5.3.51"> KING LEAR, v. 3. 51.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="land-damn." xml:id="land-damn."><orth>land-damn.</orth> Rann conjectures that
+       <entryFree n="land-damn." xml:id="land-damn"><orth>land-damn.</orth> Rann conjectures that
          <quote>land-damn</quote> means <quote>condemned to the punishment of being built up in the earth.</quote>
          (See<bibl>Titus Andronicus, v. 3. 179-182.</bibl> )<bibl n="shak. wt 2.1.143"> THE WINTER'S TALE, ii. 1. 143.</bibl>
         <pb n="1.411"/>
@@ -29161,7 +29161,7 @@
          players were good, whether at written productions, or at extemporal plays where liberty was
          allowed to the performers to invent the dialogue, in imitation of the Italian <mentioned>commedie al improviso.</mentioned></quote>
        </entryFree>
-       <entryFree n="lawnd." xml:id="lawnd."><orth>lawnd.</orth> See <mentioned>laund.</mentioned>
+       <entryFree n="lawnd." xml:id="lawnd"><orth>lawnd.</orth> See <mentioned>laund.</mentioned>
        </entryFree>
        <entryFree n="lay1" xml:id="lay1"><orth>lay</orth> a wager: <cit>
          <quote>A dreadful lay,</quote>
@@ -29368,7 +29368,7 @@
        </entryFree>
        <entryFree n="'leges" xml:id="leges"><orth>'leges</orth> alleges,<bibl n="shak. shr 1.2.28"> THE TAMING OF THE SHREW, i. 2. 28.</bibl>
        </entryFree>
-       <entryFree n="leiger." xml:id="leiger."><orth>leiger.</orth> See<mentioned>lieger.</mentioned>
+       <entryFree n="leiger." xml:id="leiger"><orth>leiger.</orth> See<mentioned>lieger.</mentioned>
        </entryFree>
        <entryFree n="leisure" xml:id="leisure"><orth>leisure</orth><cit>
          <quote>and the fearful time—The,</quote>
@@ -30908,9 +30908,9 @@
         </cit> As <quote>under generation,</quote> in <title>Measure for Measure</title>, iv. 3. 85, means simply<quote>the generation who live on the earth beneath,— mankind in general;</quote> so, here, <quote>this lower world</quote> means
         this earth we live on. <pb n="1.438"/>
        </entryFree>
-       <entryFree n="lown." xml:id="lown."><orth>lown.</orth> See <mentioned>loon.</mentioned>
+       <entryFree n="lown." xml:id="lown"><orth>lown.</orth> See <mentioned>loon.</mentioned>
        </entryFree>
-       <entryFree n="lowted." xml:id="lowted."><orth>lowted.</orth> See<mentioned>louted.</mentioned>
+       <entryFree n="lowted." xml:id="lowted"><orth>lowted.</orth> See<mentioned>louted.</mentioned>
        </entryFree>
        <entryFree n="loyal" xml:id="loyal"><orth>loyal</orth> faithful in love: <cit>
          <quote>loyal cantons of contemned love,</quote>
@@ -32896,7 +32896,7 @@
          <bibl n="shak. lll 1.1.174"> LOVE'S LABOUR'S LOST, i. 1.
          174.</bibl>
         </cit> Use him as a minstrel, to relate fabulous stories. </entryFree>
-       <entryFree n="minute-jacks." xml:id="minute-jacks."><orth>minute-jacks.</orth> See fourth <mentioned>Jack.</mentioned>
+       <entryFree n="minute-jacks." xml:id="minute-jacks"><orth>minute-jacks.</orth> See fourth <mentioned>Jack.</mentioned>
        </entryFree>
        <entryFree n="mirable" xml:id="mirable"><orth>mirable</orth> admirable,<bibl n="shak. tro 4.5.142">TROILUS AND CRESSIDA, iv. 5. 142.</bibl>
        </entryFree>
@@ -33165,7 +33165,7 @@
           Styx,</quote>
          <bibl>p. 54</bibl>
         </cit>, etc. </entryFree>
-       <entryFree n="module." xml:id="module."><orth>module.</orth> See first <mentioned>model.</mentioned>
+       <entryFree n="module." xml:id="module"><orth>module.</orth> See first <mentioned>model.</mentioned>
        </entryFree>
        <entryFree n="moe" xml:id="moe"><orth>moe</orth> more,<bibl n="shak. ado 2.3.65"> MUCH ADO ABOUT NOTHING, ii. 3. 65</bibl>; <bibl n="shak. luc 1479">THE RAPE OF LUCRECE, 1479.</bibl>
        </entryFree>
@@ -33730,7 +33730,7 @@
           to be <mentioned>Mortimer</mentioned> instead of <mentioned>March</mentioned></quote>
          <bibl>(<author corresp="#steevens">STEEVENS</author>)</bibl>
         </cit>. </entryFree>
-       <entryFree n="Mortimer." xml:id="Mortimer."><orth>Mortimer.</orth> Wor. <cit>
+       <entryFree n="Mortimer." xml:id="Mortimer"><orth>Mortimer.</orth> Wor. <cit>
          <quote>I cannot blame him: was not he proclaim'd By Richard that dead is
           the next of blood?—Trembling even at the name of,</quote>
          <bibl n="shak. 1h4 1.3.144">1 HENRY IV., i. 3. 144.</bibl>
@@ -35558,7 +35558,7 @@
        <entryFree n="o'er-wrested" xml:id="oer-wrested"><orth>o'er-wrested</orth> over-wound,
         over-strained (see <mentioned>wrest</mentioned>),<bibl n="shak. tro 1.3.157"> TROILUS AND CRESSIDA, i. 3. 157.</bibl>
        </entryFree>
-       <entryFree n="oes." xml:id="oes."><orth>oes.</orth> See second<mentioned>O.</mentioned>
+       <entryFree n="oes." xml:id="oes"><orth>oes.</orth> See second<mentioned>O.</mentioned>
        </entryFree>
        <entryFree n="of1" xml:id="of1"><orth>of</orth> on: <cit>
          <quote>of sleep</quote>
@@ -36807,7 +36807,7 @@
          <bibl>(<author corresp="#johnson">JOHNSON</author>)</bibl>
         </cit>. <pb n="2.86"/>
        </entryFree>
-       <entryFree n="Paris-garden." xml:id="Paris-garden."><orth>Paris-garden.</orth> See <mentioned>Parish-garden.</mentioned>
+       <entryFree n="Paris-garden." xml:id="Paris-garden"><orth>Paris-garden.</orth> See <mentioned>Parish-garden.</mentioned>
        </entryFree>
        <entryFree n="Parish-garden" xml:id="Parish-garden"><orth>Parish-garden</orth> (<cit>
          <quote>Paris-garden,</quote>
@@ -37927,7 +37927,7 @@
         that Satan<quote>lay floating <mentioned>many a
           rood.</mentioned></quote>
        </entryFree>
-       <entryFree n="perdie." xml:id="perdie."><orth>perdie.</orth> See<mentioned>perdy.</mentioned>
+       <entryFree n="perdie." xml:id="perdie"><orth>perdie.</orth> See<mentioned>perdy.</mentioned>
        </entryFree>
        <entryFree n="perdu" xml:id="perdu"><orth>perdu</orth> a soldier sent on a forlorn hope (Fr.
          <mentioned>enfant perdu</mentioned>),<bibl n="shak. lr 4.7.35"> KING LEAR, iv. 7. 35.</bibl>
@@ -38826,7 +38826,7 @@
          <quote>‘<mentioned>piteously</mentioned>’ means ‘in a manner <mentioned>exciting pity</mentioned>’</quote>
          <bibl>(<author corresp="#steevens">STEEVENS</author>)</bibl>
         </cit> . </entryFree>
-       <entryFree n="pittikins." xml:id="pittikins."><orth>pittikins.</orth> See <mentioned>'Ods pittikins.</mentioned>
+       <entryFree n="pittikins." xml:id="pittikins"><orth>pittikins.</orth> See <mentioned>'Ods pittikins.</mentioned>
        </entryFree>
        <entryFree n="pitying" xml:id="pitying"><orth>pitying</orth><cit>
          <quote>remitting his ransom</quote>
@@ -39281,7 +39281,7 @@
          <bibl n="shak. son 14.6">SONNETS, xiv. 6.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="point-device." xml:id="point-device."><orth>point-device.</orth> See next article. </entryFree>
+       <entryFree n="point-device." xml:id="point-device"><orth>point-device.</orth> See next article. </entryFree>
        <entryFree n="point-devise" xml:id="point-devise"><orth>point-devise</orth> finically-exact,
         minutely-exact: <cit>
          <quote>point-devise companions,</quote>
@@ -43074,7 +43074,7 @@
        </entryFree>
        <entryFree n="recognizance" xml:id="recognizance"><orth>recognizance</orth> a badge, a token,<bibl n="shak. oth 5.2.217"> OTHELLO, v. 2. 217.</bibl>
        </entryFree>
-       <entryFree n="recognizances." xml:id="recognizances."><orth>recognizances.</orth> See <mentioned>statutes,</mentioned> etc. </entryFree>
+       <entryFree n="recognizances." xml:id="recognizances"><orth>recognizances.</orth> See <mentioned>statutes,</mentioned> etc. </entryFree>
        <entryFree n="recomforted" xml:id="recomforted"><orth>recomforted</orth> comforted
          again=comforted,<bibl n="shak. cor 5.4.47"> CORIOLANUS, v. 4.
          47.</bibl>
@@ -43155,7 +43155,7 @@
           to run with the wind, that it may not scent the toil or its pursuers</quote>
          <bibl>(<author corresp="#singer">SINGER</author></bibl>
         </cit>, who cites <title>The Gentleman's Recreation</title>). </entryFree>
-       <entryFree n="recoveries." xml:id="recoveries."><orth>recoveries.</orth> See <mentioned>double vouchers,</mentioned> etc. </entryFree>
+       <entryFree n="recoveries." xml:id="recoveries"><orth>recoveries.</orth> See <mentioned>double vouchers,</mentioned> etc. </entryFree>
        <entryFree n="recure" xml:id="recure"><orth>recure</orth> to cure again=cure,<bibl n="shak. r3 3.7.130"> RICHARD III., iii. 7. 130</bibl>; <cit>
          <quote>recur'd,</quote>
          <bibl n="shak. son 45.9">SONNETS, xlv. 9</bibl>
@@ -43824,7 +43824,7 @@
        </entryFree>
        <entryFree n="repugn" xml:id="repugn"><orth>repugn</orth> to resist, <bibl n="shak. 1h6 4.1.94">1 HENRY VI., iv. 1. 94.</bibl>
        </entryFree>
-       <entryFree n="repured." xml:id="repured."><orth>repured.</orth> See<mentioned>thrice repured.</mentioned>
+       <entryFree n="repured." xml:id="repured"><orth>repured.</orth> See<mentioned>thrice repured.</mentioned>
         <pb n="2.178"/>
        </entryFree>
        <entryFree n="reputing" xml:id="reputing"><orth>reputing</orth><cit>
@@ -44414,7 +44414,7 @@
           stomake’ [Sig. B ii verso] </quote>
          <bibl>(<author corresp="#grey">GREY</author>)</bibl>
         </cit>. </entryFree>
-       <entryFree n="Richard. . . ." xml:id="Richard.-.-.-."><orth>Richard. . . .</orth><cit>
+       <entryFree n="Richard. . . ." xml:id="Richard-2"><orth>Richard. . . .</orth><cit>
          <quote>By this brave duke came early to his grave,</quote>
          <bibl n="shak. jn 2.1.3"> KING JOHN, ii. 1. 3.</bibl>
         </cit>
@@ -45008,7 +45008,7 @@
           1607, sig. E 4)</bibl>
         </cit>. <pb n="2.194"/>
        </entryFree>
-       <entryFree n="roundure." xml:id="roundure."><orth>roundure.</orth> See <mentioned>rondure.</mentioned>
+       <entryFree n="roundure." xml:id="roundure"><orth>roundure.</orth> See <mentioned>rondure.</mentioned>
        </entryFree>
        <entryFree n="round8" xml:id="round8"><orth>round</orth><cit>
          <quote>hose,</quote>
@@ -45087,7 +45087,7 @@
          <bibl n="shak. oth 2.3.202"> OTHELLO, ii. 3. 202.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="Rowlands." xml:id="Rowlands."><orth>Rowlands.</orth> See <mentioned>Olivers,</mentioned> etc. </entryFree>
+       <entryFree n="Rowlands." xml:id="Rowlands"><orth>Rowlands.</orth> See <mentioned>Olivers,</mentioned> etc. </entryFree>
        <entryFree n="royal1" xml:id="royal1"><orth>royal</orth> a gold coin, <cit>
          <quote><mentioned>a</mentioned> Roiall
            <mentioned>in money.</mentioned> Vi. Riall . . . <mentioned>a</mentioned> Riall, <mentioned>or</mentioned> 10
@@ -46293,7 +46293,7 @@
          <bibl n="shak. lr 3.1.31"> KING LEAR, iii. 1. 31.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="scauld." xml:id="scauld."><orth>scauld.</orth> See first <mentioned>scald.</mentioned>
+       <entryFree n="scauld." xml:id="scauld"><orth>scauld.</orth> See first <mentioned>scald.</mentioned>
        </entryFree>
        <entryFree n="sconce1" xml:id="sconce1"><orth>sconce</orth> a round fortification: <cit>
          <quote>I must get a sconce for my head,</quote>
@@ -46326,7 +46326,7 @@
          <bibl n="shak. ham 3.4.4"> HAMLET, iii. 4. 4.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="score." xml:id="score."><orth>score.</orth> See <mentioned>twelve
+       <entryFree n="score." xml:id="score"><orth>score.</orth> See <mentioned>twelve
          score.</mentioned>
        </entryFree>
        <entryFree n="scored" xml:id="scored"><orth>scored</orth><cit>
@@ -46831,7 +46831,7 @@
          <quote>exhibition—That,</quote>
          <bibl n="shak. cym 1.6.121">CYMBELINE, i. 6. 121.</bibl>
         </cit> That very allowance or pension (see <mentioned>exhibition</mentioned>) </entryFree>
-       <entryFree n="self-abuse." xml:id="self-abuse."><orth>self-abuse.</orth> See first <mentioned>abuse.</mentioned>
+       <entryFree n="self-abuse." xml:id="self-abuse"><orth>self-abuse.</orth> See first <mentioned>abuse.</mentioned>
        </entryFree>
        <entryFree n="self-admission" xml:id="self-admission"><orth>self-admission</orth> self-allowance,
          self-approbation,<bibl n="shak. tro 2.3.161"> TROILUS AND
@@ -47120,7 +47120,7 @@
            V.</title> [i. 2. 262] ‘play a set,’ etc.</quote>
          <bibl>(<author corresp="#steevens">STEEVENS</author>)</bibl>
         </cit>. </entryFree>
-       <entryFree n="set." xml:id="set."><orth>set.</orth><cit>
+       <entryFree n="set." xml:id="set"><orth>set.</orth><cit>
          <quote><mentioned>Jul.</mentioned> As little by such
           toys as may be possible—Your ladyship can,</quote>
          <bibl n="shak. tgv 1.2.81"> THE TWO GENTLEMEN OF VERONA, i. 2.
@@ -47443,7 +47443,7 @@
         </cit> At the doors of sheriffs were usually set up ornamented posts, on which royal and
         civic proclamations were fixed. <pb n="2.235"/>
        </entryFree>
-       <entryFree n="sherris-sack." xml:id="sherris-sack."><orth>sherris-sack.</orth> See <mentioned>sack,</mentioned> etc. </entryFree>
+       <entryFree n="sherris-sack." xml:id="sherris-sack"><orth>sherris-sack.</orth> See <mentioned>sack,</mentioned> etc. </entryFree>
        <entryFree n="shift" xml:id="shift">
         <orth>shift</orth>
         <cit>
@@ -48122,7 +48122,7 @@
          <bibl n="shak. 2h6 3.1.281">2 HENRY VI., iii. 1. 281.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="skinker." xml:id="skinker."><orth>skinker.</orth> See<mentioned>under-skinker.</mentioned>
+       <entryFree n="skinker." xml:id="skinker"><orth>skinker.</orth> See<mentioned>under-skinker.</mentioned>
        </entryFree>
        <entryFree n="skipper" xml:id="skipper"><orth>skipper</orth> a youngster,<bibl n="shak. shr 2.1.331"> THE TAMING OF THE SHREW, ii. 1. 331.</bibl>
        </entryFree>
@@ -48592,7 +48592,7 @@
          <bibl n="shak. rom 2.4.126"> ROMEO AND JULIET, ii. 4.
          126.</bibl>
         </cit> The cry of sportsmen when the hare is found in her seat. </entryFree>
-       <entryFree n="soil." xml:id="soil."><orth>soil.</orth> See <mentioned>solve.</mentioned>
+       <entryFree n="soil." xml:id="soil"><orth>soil.</orth> See <mentioned>solve.</mentioned>
        </entryFree>
        <entryFree n="soiled" xml:id="soiled"><orth>soiled</orth><cit>
          <quote>horse,</quote>
@@ -50028,7 +50028,7 @@
          <bibl n="shak. h8 5.5.1"> HENRY VIII., v. 5. 1.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="standing-tuck." xml:id="standing-tuck."><orth>standing-tuck.</orth> See <mentioned>tuck.</mentioned>
+       <entryFree n="standing-tuck." xml:id="standing-tuck"><orth>standing-tuck.</orth> See <mentioned>tuck.</mentioned>
        </entryFree>
        <entryFree n="stands" xml:id="stands">
         <orth>stands</orth>
@@ -52168,7 +52168,7 @@
          135</bibl>;<bibl n="shak. ant 3.13.31"> ANTONY AND CLEOPATRA,
          iii. 13. 31.</bibl>
        </entryFree>
-       <entryFree n="sword-hilts." xml:id="sword-hilts."><orth>sword-hilts.</orth> See <mentioned>hilts.</mentioned>
+       <entryFree n="sword-hilts." xml:id="sword-hilts"><orth>sword-hilts.</orth> See <mentioned>hilts.</mentioned>
        </entryFree>
        <entryFree n="sworn1" xml:id="sworn1"><orth>sworn</orth> <quote>brother,</quote> an
         expression originally derived from the <mentioned>fratres
@@ -54039,7 +54039,7 @@
         </cit> Here perhaps <mentioned>throw</mentioned> is used with a
         quibble,—the word meaning both <quote><mentioned>a throw of the dice</mentioned></quote> and<quote><mentioned>time</mentioned></quote>
         (the latter signification being common in our earliest poets). </entryFree>
-       <entryFree n="thrum." xml:id="thrum."><orth>thrum.</orth> See <mentioned>thread
+       <entryFree n="thrum." xml:id="thrum"><orth>thrum.</orth> See <mentioned>thread
          and thrum.</mentioned>
        </entryFree>
        <entryFree n="thrummed" xml:id="thrummed"><orth>thrummed</orth><cit>
@@ -54195,7 +54195,7 @@
          <bibl n="shak. lr 3.6.69"> KING LEAR, iii. 6. 69.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="tilly-fally." xml:id="tilly-fally."><orth>tilly-fally.</orth> See the next article. </entryFree>
+       <entryFree n="tilly-fally." xml:id="tilly-fally"><orth>tilly-fally.</orth> See the next article. </entryFree>
        <entryFree n="tillyvally" xml:id="tillyvally"><orth>tillyvally</orth> <bibl n="shak. tn 2.3.75">TWELFTH NIGHT, ii. 3. 75.</bibl> An interjection of contempt.
         Its etymology is quite uncertain; Steevens would derive it from the Latin <mentioned>titi-vilitium;</mentioned> according to Douce, it is properly a hunting
         phrase borrowed from the French. The Hostess corrupts it to<mentioned>tilly-fally,</mentioned>
@@ -54567,7 +54567,7 @@
            <hi rend="ital">toasts and butter,</hi> Bowbell suckers’</quote>
          <bibl>(<author corresp="#steevens">STEEVENS</author>)</bibl>
         </cit>. </entryFree>
-       <entryFree n="toaze." xml:id="toaze."><orth>toaze.</orth> See <mentioned>touse.</mentioned>
+       <entryFree n="toaze." xml:id="toaze"><orth>toaze.</orth> See <mentioned>touse.</mentioned>
        </entryFree>
        <entryFree n="tod" xml:id="tod"><orth>tod</orth> twenty-eight pounds of wool: 
          <quote>every tod yields,</quote>
@@ -55645,7 +55645,7 @@
        </entryFree>
        <entryFree n="truce" xml:id="truce"><orth>truce</orth> —<quote>Take
         a.</quote> See <mentioned>take a truce,</mentioned> etc. </entryFree>
-       <entryFree n="truckle-bed." xml:id="truckle-bed."><orth>truckle-bed.</orth> See <mentioned>standing-bed,</mentioned> etc. </entryFree>
+       <entryFree n="truckle-bed." xml:id="truckle-bed"><orth>truckle-bed.</orth> See <mentioned>standing-bed,</mentioned> etc. </entryFree>
        <entryFree n="true" xml:id="true"><orth>true</orth> honest (a<mentioned>true man</mentioned> formerly signifying an<quote><mentioned>honest man,</mentioned></quote> in opposition to a <mentioned>thief</mentioned>): <cit>
          <quote>Then say if they be true,</quote>
          <bibl n="shak. tmp 5.1.268"> THE TEMPEST, v. 1. 268</bibl>
@@ -57626,7 +57626,7 @@
         expression is meant, as Malone observes, <quote>the higher rank of
          female citizens,</quote> whose gowns (at least their holiday ones) were <mentioned>guarded</mentioned> (that is, faced, trimmed) with <mentioned>velvet.</mentioned> See <mentioned>guard</mentioned> and <mentioned>guards.</mentioned>
        </entryFree>
-       <entryFree n="veneys." xml:id="veneys."><orth>veneys.</orth> See<mentioned>venue.</mentioned>
+       <entryFree n="veneys." xml:id="veneys"><orth>veneys.</orth> See<mentioned>venue.</mentioned>
        </entryFree>
        <entryFree n="venge" xml:id="venge"><orth>venge</orth> to avenge,<bibl n="shak. r2 1.2.36"> RICHARD II., i. 2. 36</bibl>;<bibl n="shak. h5 1.2.292"> HENRY V., i. 2. 292</bibl>; <bibl n="shak. 1h6 3.4.42">1 HENRY VI., iii. 4. 42</bibl>;<bibl n="shak. rom 3.5.86">ROMEO AND JULIET, iii. 5. 86</bibl>;<bibl n="shak. lr 4.2.80"> KING LEAR, iv. 2. 80</bibl>;<bibl n="shak. cym 1.6.91"> CYMBELINE, i. 6. 91</bibl>; <bibl n="shak. luc 1691">THE RAPE OF LUCRECE, 1691</bibl>. </entryFree>
        <entryFree n="vengeance" xml:id="vengeance"><orth>vengeance</orth> mischief, harm: <cit>
@@ -58684,7 +58684,7 @@
         </cit> In <title>The Dialect of Craven</title> we find <quote><mentioned>Weather-gall,</mentioned> A
          secondary or broken rainbow. Germ. <mentioned>wasser-galle, repercussio
           Iridis.</mentioned></quote>) </entryFree>
-       <entryFree n="waterwork." xml:id="waterwork."><orth>waterwork.</orth> See <mentioned>German hunting,</mentioned> etc. </entryFree>
+       <entryFree n="waterwork." xml:id="waterwork"><orth>waterwork.</orth> See <mentioned>German hunting,</mentioned> etc. </entryFree>
        <entryFree n="waters" xml:id="waters"><orth>waters</orth> —<cit>
          <quote>I am for all,</quote>
          <bibl n="shak. tn 4.2.61"> TWELFTH NIGHT, iv. 2. 61.</bibl>
@@ -59188,7 +59188,7 @@
          33.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="well-advised." xml:id="well-advised."><orth>well-advised.</orth> See <mentioned>advised.</mentioned>
+       <entryFree n="well-advised." xml:id="well-advised"><orth>well-advised.</orth> See <mentioned>advised.</mentioned>
        </entryFree>
        <entryFree n="well-a-near" xml:id="well-a-near"><orth>well-a-near</orth> <bibl n="shak. per 3.gow.51">PERICLES, iii. Gower, 51.</bibl>
         <cit>
@@ -59200,7 +59200,7 @@
         </cit>. So in Coles's<title>Lat. and Engl. Dict.,</title>
         <quote>Well a day, Well a-neer, Well a way, <mentioned>Eheu.</mentioned></quote>
        </entryFree>
-       <entryFree n="well-appointed." xml:id="well-appointed."><orth>well-appointed.</orth> See <mentioned>appointed.</mentioned>
+       <entryFree n="well-appointed." xml:id="well-appointed"><orth>well-appointed.</orth> See <mentioned>appointed.</mentioned>
        </entryFree>
        <entryFree n="well2" xml:id="well2"><orth>well</orth> <quote>desired,</quote>
         <cit>
@@ -60408,7 +60408,7 @@
          <bibl n="shak. tit 4.2.29"> TITUS ANDRONICUS, iv. 2. 29.</bibl>
         </cit>
        </entryFree>
-       <entryFree n="wode." xml:id="wode."><orth>wode.</orth> See <mentioned>wood.</mentioned>
+       <entryFree n="wode." xml:id="wode"><orth>wode.</orth> See <mentioned>wood.</mentioned>
        </entryFree>
        <entryFree n="woe1" xml:id="woe1"><orth>woe</orth> woeful, sorry:<cit>
          <quote>I am woe for 't,</quote>
@@ -60456,7 +60456,7 @@
        </entryFree>
        <entryFree n="woman'd" xml:id="womand"><orth>woman'd</orth> accompanied, haunted by a woman,<bibl n="shak. oth 3.4.196"> OTHELLO, iii. 4. 196.</bibl>
        </entryFree>
-       <entryFree n="woman-queller." xml:id="woman-queller."><orth>woman-queller.</orth> See <mentioned>man-queller,</mentioned> etc. </entryFree>
+       <entryFree n="woman-queller." xml:id="woman-queller"><orth>woman-queller.</orth> See <mentioned>man-queller,</mentioned> etc. </entryFree>
        <entryFree n="woman-tired" xml:id="woman-tired"><orth>woman-tired</orth> woman-pecked,
          hen-pecked,<bibl n="shak. wt 2.3.74"> THE WINTER'S TALE, ii. 3.
          74.</bibl> See first<mentioned>tire.</mentioned>
@@ -60465,7 +60465,7 @@
        </entryFree>
        <entryFree n="womby" xml:id="womby"><orth>womby</orth> hollow, capacious,<bibl n="shak. h5 2.4.124"> HENRY V., ii. 4. 124.</bibl>
        </entryFree>
-       <entryFree n="Woncot." xml:id="Woncot."><orth>Woncot.</orth> See<mentioned>Wincot.</mentioned>
+       <entryFree n="Woncot." xml:id="Woncot"><orth>Woncot.</orth> See<mentioned>Wincot.</mentioned>
         <pb n="2.428"/>
        </entryFree>
        <entryFree n="wonder'd" xml:id="wonderd"><orth>wonder'd</orth> able to effect wonders, marvellously
@@ -61136,7 +61136,7 @@
        </entryFree>
        <entryFree n="yesty" xml:id="yesty"><orth>yesty</orth> spumy, foamy, frothy,<bibl n="shak. mac 4.1.53"> MACBETH, iv. 1. 53</bibl>;<bibl n="shak. ham 5.2.186"> HAMLET, v. 2. 186.</bibl>
        </entryFree>
-       <entryFree n="yew." xml:id="yew."><orth>yew.</orth> See <mentioned>double-fatal yew,</mentioned> etc. </entryFree>
+       <entryFree n="yew." xml:id="yew"><orth>yew.</orth> See <mentioned>double-fatal yew,</mentioned> etc. </entryFree>
        <entryFree n="yield" xml:id="yield"><orth>yield</orth> to requite: <cit>
          <quote>the gods yield you for 't!</quote>
          <bibl n="shak. ant 4.2.33"> ANTONY AND CLEOPATRA, iv. 2.
