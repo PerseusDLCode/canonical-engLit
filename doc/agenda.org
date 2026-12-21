@@ -442,6 +442,32 @@ re-ordered review sheet; the model reading replaces them
 (=p4/dyce-verification=): the scene-by-scene offset model and
 =cambridge-globe.tsv=.
 
+*Result (part 1b, locators), 2026-12-21:* =corpus-tools= =d12f509= on
+=dyce-headword-classes=; outputs regenerated in =doc/dyce-headwords/=. =data/=
+unchanged. The tests =account= (per 1.chorus.30), =Alce= (shr ind.2.108),
+=bending= (h5 epilogue.2) and =blanks2= (son 77.10) resolve, with synthetic
+tests for the forms. The part map is =corpus-tools/data/dyce/part-map.tsv=
+(copied from the workshop's, extended with =Gower=, a no-act Romeo prologue
+and Henry V act I; the workshop's copy is not edited); the Globe lookup now
+addresses the prologues, choruses, inductions and epilogues (=globe_lookup.py=).
+Also read: a roman scene (=ii. i. 170=), an arabic act (=1. i. 38=), capital
+sonnet numbers, the poems' titles (the OE ligature, /The Lover's Complaint/),
+a roman Induction scene (=Induction, i. 7=), and cross-references with the
+space lost (=Seeto.=), a lowercase /see/, or =See ..., etc.= ending the entry.
+- *=unclear= 107 -> 11.* Of the 96: 40 word-gloss, 30 cross-reference, 26
+  passage-note. Five other entries became phrase-glosses (3 word-gloss, 2
+  passage-note) because a second citation is now read.
+- *The 11 left:* seven =tnk= (no Globe edition), /moved/ (a located inversion not
+  found), and three with no location: /ay/ (a citation of Dante), /induction2/
+  (an explanation, not a citation), /high-repented/ (a play title with no
+  locator). Locators still unread: no part citation lacks a row in the part
+  map; one Shakespeare =<bibl>= cannot be read (/high-repented/).
+- *Left out, as the revision says:* the offset model and
+  =cambridge-globe.tsv= (deferred to =p4/dyce-verification=) and the re-ordered
+  review sheet. I first built them from the unrevised text, then removed them
+  before committing the outputs; =review.tsv= has its earlier columns, now 357
+  rows.
+
 *2. Verdicts read back.* Cliff reviews in AirTable, importing a CSV made from =review.tsv= (kept outside the repo), and
 exports the reviewed rows to =doc/dyce-headwords/review-checked.tsv=,
 keyed on =id=, with three columns:
