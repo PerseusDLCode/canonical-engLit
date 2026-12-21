@@ -1625,5 +1625,5 @@ revised and validated).
 6. *The adapter is named outright*: =<cit type="variant" resp="#adapter">=,
    with a =<respStmt xml:id="adapter">= in the header citing the
    Prefatory Note.
-7. *No full stops in ids* (=thrum.= -> =thrum=; 70 ids change, no
-   clashes).
+7. *No full stops in ids* (=thrum.= -> =thrum=; 70 ids change, with
+   one clash: =Richard. . . .= -> =Richard-2=, there being a =Richard=).
