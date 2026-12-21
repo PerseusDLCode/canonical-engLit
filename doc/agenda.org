@@ -424,36 +424,23 @@ The Globe prints /amesace/ as /ames-ace/ (adjacent words are joined before compa
   targets under four letters are not searched; the loose spelling rule needs six
   letters and the same first letter, and a vowel for a vowel costs half an edit.
 
-*1b. Locators, offsets and the sheet* (from Claude Chat's review of the
-fallbacks run, same forum entry). Wanted before the meeting on 2026-12-22.
-1. *Locators.* Read the forms the parser misses: Pericles choruses
-   ("iv. Gower, 31"), inductions, prologues, choruses and epilogues
-   ("Induction, 2. 108", "Epilogue, 2"), arabic acts ("1. i. 38"), and
-   sonnets in roman numerals ("LXXVII. 10"). Map the labelled parts to
-   Globe passages by reusing =../schmidt-lexicon-workshop/data/part-map.tsv=
-   (copy it into =corpus-tools=, extended with Dyce's labels; do not
-   edit the workshop's copy). Treat "See" run onto the next word
-   ("Seeto.") as a cross-reference. Report every locator still unread.
-   Tests (entry ids): =account= (Per. i. Gower, 30), =Alce= (Shr. Induction, 2.
-   108), =bending= (H5 Epilogue, 2), =blanks2= (Sonnet 77.10).
-2. *Offsets by scene.* From the exact lemma matches, build for each
-   scene the pairs (printed line, Globe line). For a fallback hit
-   (=headword=, =cambridge=, =gloss=, =spelling=), predict the Globe line
-   from the nearest pairs in the scene (or offset 0 where there are
-   none) and record =predicted_line= and =residual= (Globe line minus
-   prediction). Accept a hit with |residual| <= 3; flag the rest
-   (=offset-check= in =review.tsv=). Write the pairs to
-   =doc/dyce-headwords/cambridge-globe.tsv= (work, act, scene, printed
-   line, Globe line, entry id); the resolver will use it. Report the
-   distribution of residuals.
-3. *The sheet.* Replace =match_status= in =review.tsv= with two columns,
-   =at_line= and =in_scene= (each =exact=, =near= or =none=), and make
-   =reason= sort in reading order: =1 not found=, =2 sample=,
-   =3 unclear=, =4 offset-check=, =5 near, in scene=, =6 near, at line=.
-   Keep =id= as the key.
-Done when: the tests resolve; the =unclear= count and the locators still
-unread are reported; residuals are recorded and the flagged hits are in
-the sheet; =review.tsv= has the new columns and order. =data/= unchanged.
+*1b. Locators* (revised 2026-12-21; see =#p4/dyce-headwords=, "A change
+of course"). Read the locators the parser misses: Pericles choruses
+("iv. Gower, 31"), inductions, prologues, choruses and epilogues
+("Induction, 2. 108", "Epilogue, 2"), arabic acts ("1. i. 38"), and
+sonnets in roman numerals ("LXXVII. 10"). Map the labelled parts to Globe
+passages by reusing =../schmidt-lexicon-workshop/data/part-map.tsv=
+(copy it into =corpus-tools=, extended with Dyce's labels; do not edit
+the workshop's copy). Treat "See" run onto the next word ("Seeto.") as a
+cross-reference. Report every locator still unread. Tests (entry ids):
+=account= (Per. i. Gower, 30), =Alce= (Shr. Induction, 2. 108), =bending=
+(H5 Epilogue, 2), =blanks2= (Sonnet 77.10). =data/= unchanged.
+
+/Dropped:/ further fallback rules (gloss splitting, spelling) and the
+re-ordered review sheet; the model reading replaces them
+(=p4/dyce-model-pilot=). /Deferred to the resolver/
+(=p4/dyce-verification=): the scene-by-scene offset model and
+=cambridge-globe.tsv=.
 
 *2. Verdicts read back.* Cliff reviews in AirTable, importing a CSV made from =review.tsv= (kept outside the repo), and
 exports the reviewed rows to =doc/dyce-headwords/review-checked.tsv=,
@@ -480,6 +467,57 @@ More than one verdict may apply; the first is the one that explains the
 miss, the others go in =notes=. The tool reads =review-checked.tsv= and
 puts the verdicts beside its own results in =entries.tsv= and the report:
 where Cliff's =globe= differs from what the tool found, list it.
+
+* TODO Dyce: correct the exemplar encodings
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-exemplars
+:ASSIGNEES: Cliff
+:SOURCE: chat/2026-12-21
+:END:
+=doc/dyce-exemplars.org=: eight entries re-encoded by hand (Claude
+Chat), one of each kind and voice, with the conventions and seven
+questions. Correct them against the page and answer the questions; the
+corrected eight become the target the model reads to.
+
+* TODO Dyce: pilot the model reading of the entries
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-model-pilot
+:ASSIGNEES: Claude Code, Cliff
+:SOURCE: chat/2026-12-21
+:DEPENDS: p4/dyce-exemplars, p4/dyce-review-verdicts
+:END:
+See =#p4/dyce-headwords=, "A change of course". A tool in =corpus-tools=
+(on the pattern of =annotate-genres=, Claude API) that sends each entry
+to a strong vision model (Claude Opus or Fable, not Sonnet) with: the
+entry's current XML; the crop of its page (=pagemap.tsv=); the cited
+Globe scene, about 30 lines either side of the cited line; and the
+corrected exemplars with their conventions. It asks for the entry
+re-encoded in the target markup, the Globe target line of each
+Shakespeare citation, and a confidence, as JSON.
+
+Gates, applied by program to every answer: the words equal the P4's
+(the existing check); the entry validates against =perseus_lexical.rng=;
+each Globe target contains the quoted words; the class and lemma agree
+with =doc/dyce-headwords/entries.tsv=. An answer that fails a gate or
+disagrees with the program goes to Cliff, with both readings side by
+side; the rest are accepted.
+
+Pilot set, about 60: the 40-row sample in =review.tsv=, /aleven/,
+/amesace/ and the other exemplars, the 22 =not-found-in-scene=, and a
+handful of =near=. Report: agreement with the program by class, gate
+failures, Cliff's queue, the cost per entry. Nothing is written to
+=data/= in the pilot; the answers go to =doc/dyce-model/=.
+
+* TODO Dyce: model reading of all entries, and the encoding written
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-model-run
+:ASSIGNEES: Claude Code, Cliff
+:SOURCE: chat/2026-12-21
+:DEPENDS: p4/dyce-model-pilot
+:END:
+If the pilot holds: run all 6,124 entries, Cliff decides the queue, and
+the accepted encodings are written into the Glossary by the converter
+(the word check and validation as for every regeneration).
 
 * TODO Onions: survey the P4, then regenerate
 :PROPERTIES:

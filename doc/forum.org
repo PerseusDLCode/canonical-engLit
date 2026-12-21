@@ -1577,3 +1577,27 @@ fixes, and a third makes the review sheet easier to read.
    order Cliff reads them.
 
 Tasks: =p4/dyce-review-verdicts=, part 1b.
+
+*** A change of course (Cliff and Claude Chat, 2026-12-21)
+Stepping back. The goal is a correct encoding of Dyce's text. Its words
+are done (19 Dec.), and the book is understood: the 1904 adaptation and
+its Cambridge numbering, three kinds of entry, the inversion and the
+gloss dash, five voices. The program places 5,999 of 6,124 entries. But
+each further round of rules recovers fewer entries (the split gloss: 6,
+two doubtful) and adds rows for Cliff to read, and none of it is yet the
+encoding: nothing in the TEI marks a passage note, a lemma or a voice.
+Whether a dash inverts, where a lemma ends and whose voice a quotation is
+are matters of reading, which the page settles and rules only
+approximate.
+
+*Decision.* Stop refining the rules. (1) Fix the locators the parser
+cannot read (=p4/dyce-review-verdicts= 1b), which any reader needs. (2)
+Fix the target encoding on eight exemplars (=doc/dyce-exemplars.org=,
+drafted by Claude Chat, for Cliff to correct). (3) Have a strong vision
+model read each entry with its page, the cited Globe scene and the
+exemplars, and return the entry encoded (=p4/dyce-model-pilot=). (4) Gate
+every answer by program: the words unchanged, the schema, the Globe
+target, agreement with the program's class and lemma. Cliff decides only
+where a gate fails or the two readings disagree. The classification
+tables become the check, not the product. The scene-by-scene offset
+model goes with the resolver.
