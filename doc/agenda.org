@@ -494,7 +494,8 @@ miss, the others go in =notes=. The tool reads =review-checked.tsv= and
 puts the verdicts beside its own results in =entries.tsv= and the report:
 where Cliff's =globe= differs from what the tool found, list it.
 
-* TODO Dyce: correct the exemplar encodings
+* DONE Dyce: correct the exemplar encodings
+CLOSED: [2026-12-21 Mon]
 :PROPERTIES:
 :CUSTOM_ID: p4/dyce-exemplars
 :ASSIGNEES: Cliff
@@ -504,6 +505,12 @@ where Cliff's =globe= differs from what the tool found, list it.
 Chat), one of each kind and voice, with the conventions and seven
 questions. Correct them against the page and answer the questions; the
 corrected eight become the target the model reads to.
+
+*Done 2026-12-21:* Cliff answered the seven questions (=forum.org=,
+=#p4/dyce-headwords=, "Encoding conventions"); the exemplars are revised
+to match and validate. One converter change follows: ids carry no full
+stops (70 ids; the converter's id rule, =p4-lexicon=).
+
 
 * TODO Dyce: pilot the model reading of the entries
 :PROPERTIES:

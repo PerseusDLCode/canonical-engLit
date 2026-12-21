@@ -1,50 +1,65 @@
-#+TITLE: Dyce: exemplar encodings (draft for Cliff to correct)
+#+TITLE: Dyce: exemplar encodings
 #+DATE: 2026-12-21
 
-Eight entries re-encoded by hand (Claude Chat) as the target for the
-model reading of every entry (=p4/dyce-model-pilot=). Each keeps the P4's
-words and their order exactly (the word check passes) and validates
-against =perseus_lexical.rng= (checked by substituting the eight into a
-copy of the Glossary: 0 errors). The current encodings are in
-=data/dyce/glossary/dyce.glossary.perseus-eng1.xml=.
+Eight entries re-encoded by hand as the target for the model reading of
+every entry (=p4/dyce-model-pilot=). Drafted by Claude Chat; conventions
+settled by Cliff, 2026-12-21 (forum: =#p4/dyce-headwords=, "Encoding
+conventions"). Each keeps the P4's words and their order (the word check
+passes) and validates against =perseus_lexical.rng= (checked by
+substituting the eight, and the header addition, into a copy of the
+Glossary: 0 errors).
 
-* Conventions proposed
+* Conventions
+- *Every entry has a lemma form*, as in Lex-0:
+  =<form type="lemma"><orth>...</orth></form>=. Where the lemma is
+  longer than the headword, =<orth extent="part" expand="...">= holds it
+  in reading order (the Lex-0 practice), and the Shakespeare words
+  printed with the headword are a =<quote>= inside the =<form>=. Whether
+  the lemma is inverted or run on is read from =@expand=: it begins with
+  the headword (run on) or not (inverted).
+- *A passage note's location* is the =<bibl>= that follows its lemma
+  form. A phrase gloss's lemma has no =<bibl>=; its places are its
+  examples.
 - =entryFree/@type=: =wordGloss=, =phraseGloss=, =passageNote=,
   =crossReference=.
-- =<def>=: Dyce's gloss. A gloss dash separates two =<def>=.
-- =<cit type="lemma">=: the Shakespeare words an entry is about.
-  =@subtype= is =inverted= (words moved after the dash) or =runOn=
-  (the headword runs on into them); =@n= holds the lemma in reading
-  order, the only reconstructed text, kept in an attribute so the words
-  of the entry are untouched. In a passage note it carries the location
-  (=<bibl>=); in a phrase gloss, which has several, it has none.
-- =<cit type="example">=: a Shakespeare quotation illustrating a sense
-  (as in Lex-0 and Schmidt).
-- =<cit type="commentary">=: a quoted commentator; the name stays
-  =<author corresp>=.
-- =<cit type="parallel">=: usage outside Shakespeare given as evidence
-  for a word.
-- =<cit type="variant" subtype="cambridge">=: the 1904 adapter's note of
-  the Cambridge reading (the adapter's voice).
-- =<note type="comment">=: Dyce's own comment in a passage note. Elsewhere
-  Dyce's running text is left as text: his is the default voice.
+- =<def>=: Dyce's gloss. A gloss dash stays inside one =<def>=; whether
+  what follows it explains or extends the first gloss is not encoded.
+- *Voices.* Unmarked text is Dyce's.
+  - =<note type="comment">=: Dyce's own comment, in passage notes only.
+  - =<cit type="example">=: a Shakespeare quotation illustrating a sense.
+  - =<cit type="commentary">=: a quoted commentator, named by
+    =bibl/author/@corresp=.
+  - =<cit type="parallel">=: usage outside Shakespeare given as evidence.
+  - =<cit type="variant" resp="#adapter">=: the 1904 adapter's Cambridge
+    reading; the adapter is a =<respStmt xml:id="adapter">= in the header.
+  Punctuation that frames a =<cit>= (the parentheses round the ballad)
+  stays outside it.
 - =<xr type="see"><ref target="#id">=: a cross-reference.
-- Not yet: Globe targets on =<bibl>= (the resolver adds them later);
-  the voice of square-bracketed insertions; typography.
+- *Ids*: no full stops (=thrum.= -> =thrum=; ". . ." in a key is dropped).
+- Not yet: Globe targets on =<bibl>= (the resolver); the voice of
+  square-bracketed insertions; typography.
+
+* Header: the adapter
+#+begin_src xml
+<respStmt xml:id="adapter">
+          <resp>Adapted for reference to the Cambridge text: references by act, scene and line (Cambridge numbering) in place of Dyce's; Cambridge readings where they vary from Dyce's text; Dyce's notes transferred to the Glossary (Prefatory Note, 1904)</resp>
+          <orgName>Dana Estes and Company (adapter unnamed)</orgName>
+        </respStmt>
+#+end_src
 
 * The eight
 
-** 1. amesace: 1. word gloss; a gloss dash joins two definitions
+** 1. amesace: word gloss; one definition across a gloss dash
 #+begin_src xml
-<entryFree n="amesace" xml:id="amesace" type="wordGloss"><orth>amesace</orth> <def>both aces,</def>—<def>the lowest throw upon
+<entryFree n="amesace" xml:id="amesace" type="wordGloss"><form type="lemma"><orth>amesace</orth></form> <def>both aces,—the lowest throw upon
         the dice,</def><bibl n="shak. aww 2.3.77">ALL'S WELL THAT ENDS WELL,
          ii. 3. 77.</bibl>
        </entryFree>
 #+end_src
 
-** 2. aim4: 2. phrase gloss: inverted phrase ("cry aim"), several places; a commentator
+** 2. aim4: phrase gloss: inverted lemma /Cry aim/, several places, a commentator
 #+begin_src xml
-<entryFree n="aim4" xml:id="aim4" type="phraseGloss"><orth>aim</orth> —<cit type="lemma" subtype="inverted" n="Cry aim"><quote>Cry,</quote></cit> <def>an
+<entryFree n="aim4" xml:id="aim4" type="phraseGloss"><form type="lemma"><orth extent="part" expand="Cry aim">aim</orth> —<quote>Cry,</quote></form> <def>an
         expression borrowed from archery:</def> <cit type="example">
          <quote>All my neighbours shall cry aim,</quote>
          <bibl n="shak. wiv 3.2.37"> THE MERRY WIVES OF WINDSOR, iii. 2.
@@ -72,21 +87,18 @@ copy of the Glossary: 0 errors). The current encodings are in
        </entryFree>
 #+end_src
 
-** 3. adversity: 3. passage note, inverted lemma, Dyce's own comment
+** 3. adversity: passage note, inverted lemma, Dyce's own comment
 #+begin_src xml
-<entryFree n="adversity!" xml:id="adversity" type="passageNote"><orth>adversity!</orth> —<cit type="lemma" subtype="inverted" n="Well said, adversity!">
-         <quote>Well said,</quote>
+<entryFree n="adversity!" xml:id="adversity" type="passageNote"><form type="lemma"><orth extent="part" expand="Well said, adversity!">adversity!</orth> —<quote>Well said,</quote></form>
          <bibl n="shak. tro 5.1.12"> TROILUS AND CRESSIDA, v. 1.
-         12.</bibl>
-        </cit> <note type="comment">Here <mentioned>adversity</mentioned> signifies contrariety.</note> </entryFree>
+         12.</bibl> <note type="comment">Here <mentioned>adversity</mentioned> signifies contrariety.</note> </entryFree>
 #+end_src
 
-** 4. Adonis: 4. passage note, run-on lemma, a commentator
+** 4. Adonis: passage note, run-on lemma, a commentator
 #+begin_src xml
-<entryFree n="Adonis'" xml:id="Adonis" type="passageNote"><orth>Adonis'</orth><cit type="lemma" subtype="runOn" n="Adonis' gardens That one day bloom'd and fruitful were the next">
-         <quote>gardens That one day bloom'd and fruitful were the next,</quote>
+<entryFree n="Adonis'" xml:id="Adonis" type="passageNote"><form type="lemma"><orth extent="part" expand="Adonis' gardens That one day bloom'd and fruitful were the next">Adonis'</orth>
+         <quote>gardens That one day bloom'd and fruitful were the next,</quote></form>
          <bibl n="shak. 1h6 1.6">1 HENRY VI., i. 6. 6.</bibl>
-        </cit>
         <cit type="commentary">
          <quote>The proverb alluded to seems always to have been used in a
           bad sense, for things which make a fair show for a few days, and then wither away; but the
@@ -97,12 +109,10 @@ copy of the Glossary: 0 errors). The current encodings are in
         </cit>. </entryFree>
 #+end_src
 
-** 5. abjects: 5. passage note, inverted lemma, the commentator's gloss is the whole note
+** 5. abjects: passage note, inverted lemma, the commentator's gloss is the whole note
 #+begin_src xml
-<entryFree n="abjects" xml:id="abjects" type="passageNote"><orth>abjects</orth> — <cit type="lemma" subtype="inverted" n="The queen's abjects">
-         <quote>The queen's,</quote>
+<entryFree n="abjects" xml:id="abjects" type="passageNote"><form type="lemma"><orth extent="part" expand="The queen's abjects">abjects</orth> — <quote>The queen's,</quote></form>
          <bibl n="shak. r3 1.1.106"> RICHARD III., i. 1. 106.</bibl>
-        </cit>
         <cit type="commentary">
          <quote>means ‘the most servile of her subjects’</quote>
          <bibl>(<author corresp="#mason">MASON</author>)</bibl>
@@ -110,28 +120,28 @@ copy of the Glossary: 0 errors). The current encodings are in
        </entryFree>
 #+end_src
 
-** 6. aleven: 6. word gloss of an early spelling: Cambridge reading, no quotation, parallel usage
+** 6. aleven: word gloss of an early spelling: the adapter's Cambridge reading, no quotation, parallel usage
 #+begin_src xml
-<entryFree n="aleven" xml:id="aleven" type="wordGloss"><orth>aleven</orth> (<cit type="variant" subtype="cambridge">
+<entryFree n="aleven" xml:id="aleven" type="wordGloss"><form type="lemma"><orth>aleven</orth></form> (<cit type="variant" resp="#adapter">
          <quote>a'leven,</quote>
          <bibl>Cambridge</bibl>
         </cit>), <def>eleven,</def><bibl n="shak. mv 2.2"> THE MERCHANT OF
          VENICE, ii. 2. 148.</bibl>
-        <cit type="parallel">
-         <quote>(The Lorde hath suffered vs full longe,<lb/>
+        (<cit type="parallel">
+         <quote>The Lorde hath suffered vs full longe,<lb/>
           And spared hath his rodde,— <lb/>What peace hath bene vs now among <lb/><mentioned>Aleuen</mentioned> yeares, praysed be
           God!</quote>
          <lb/>
          <bibl>A new Ballad, intituled Agaynst Rebellions and false
           rumours,— <lb/><title>Seventy-nine Black-letter
-           Ballads,</title> etc., 1867, p. 242.)</bibl>
-        </cit>
+           Ballads,</title> etc., 1867, p. 242.</bibl>
+        </cit>)
        </entryFree>
 #+end_src
 
-** 7. a-life: 7. word gloss with a Cambridge reading only
+** 7. a-life: word gloss with the adapter's Cambridge reading
 #+begin_src xml
-<entryFree n="a-life" xml:id="a-life" type="wordGloss"><orth>a-life</orth> (<cit type="variant" subtype="cambridge">
+<entryFree n="a-life" xml:id="a-life" type="wordGloss"><form type="lemma"><orth>a-life</orth></form> (<cit type="variant" resp="#adapter">
          <quote>o' life,</quote>
          <bibl>Cambridge</bibl>
         </cit>), <def>as my life, excessively,</def><bibl n="shak. wt 4.4.255"> THE
@@ -139,28 +149,9 @@ copy of the Glossary: 0 errors). The current encodings are in
        </entryFree>
 #+end_src
 
-** 8. thrum.: 8. cross-reference
+** 8. thrum: cross-reference
 #+begin_src xml
-<entryFree n="thrum." xml:id="thrum." type="crossReference"><orth>thrum.</orth> <xr type="see">See <ref target="#thread"><mentioned>thread
+<entryFree n="thrum." xml:id="thrum" type="crossReference"><form type="lemma"><orth>thrum.</orth></form> <xr type="see">See <ref target="#thread"><mentioned>thread
          and thrum.</mentioned></ref></xr>
        </entryFree>
 #+end_src
-
-* Questions for Cliff
-1. Is =@n= on =<cit type="lemma">= the right home for the reconstructed
-   lemma, or should it be derived only when the annotations are
-   exported (no reconstructed text in the TEI at all)?
-2. Dyce's comment: =<note type="comment">= in passage notes only (as
-   in /adversity/), or everywhere Dyce writes beyond the gloss, or
-   nowhere?
-3. /amesace/: is the text after the gloss dash a second definition
-   (=<def>=, as drafted) or an explanation of the first?
-4. /aim4/: the lemma /Cry aim/ has no location of its own; its places
-   are the examples. Right for a phrase gloss?
-5. /aleven/: the P4 puts the ballad's parentheses inside =<quote>= and
-   =<bibl>=. Leave them (as drafted), or move them outside the =<cit>=?
-6. =<cit type="variant" subtype="cambridge">=: the adapter's voice is
-   implied by the subtype. Name it outright (=@resp= with a
-   =respStmt= for the adapter in the header)?
-7. An id ending in a full stop (=thrum.=, kept from the key): keep, or
-   drop the stop?

@@ -1601,3 +1601,29 @@ target, agreement with the program's class and lemma. Cliff decides only
 where a gate fails or the two readings disagree. The classification
 tables become the check, not the product. The scene-by-scene offset
 model goes with the resolver.
+
+*** Encoding conventions (Cliff, 2026-12-21)
+Answers to the questions on the exemplars (=doc/dyce-exemplars.org=, now
+revised and validated).
+1. *The reconstructed lemma* goes in =orth/@expand=, with
+   =@extent="part"=, as Lex-0 recommends; every entry has a
+   =<form type="lemma">=, and the Shakespeare words printed with the
+   headword are a =<quote>= inside it. =<cit type="lemma">= is dropped;
+   inverted or run on is read from =@expand=.
+2. *Dyce's comment* is =<note type="comment">= in passage notes only, to
+   avoid over-encoding. It is not a =<cit>=: Dyce is not quoting himself.
+   The voices line up through the type values: =note[@type='comment']=
+   (Dyce), =cit[@type='commentary']= (the =bibl/author=),
+   =cit[@type='parallel']=, =cit[@type='variant']= (the adapter).
+3. *A gloss dash* stays inside one =<def>= (in /amesace/ the second part
+   explains the first; elsewhere it may extend it; the distinction is not
+   encoded).
+4. /aim4/ is a phrase gloss: its lemma has no location; its places are
+   its examples.
+5. *Framing punctuation* (the ballad's parentheses) goes outside the
+   =<cit>=.
+6. *The adapter is named outright*: =<cit type="variant" resp="#adapter">=,
+   with a =<respStmt xml:id="adapter">= in the header citing the
+   Prefatory Note.
+7. *No full stops in ids* (=thrum.= -> =thrum=; 70 ids change, no
+   clashes).
