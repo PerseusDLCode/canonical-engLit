@@ -1627,3 +1627,35 @@ revised and validated).
    Prefatory Note.
 7. *No full stops in ids* (=thrum.= -> =thrum=; 70 ids change, with
    one clash: =Richard. . . .= -> =Richard-2=, there being a =Richard=).
+
+*** The kinds of entry, by content (Cliff, 2026-12-21)
+Finding from the first model pilot (=doc/dyce-model/report.org=): most
+disagreements about class fell on the line between /phrase gloss/ and
+/passage note/ (/hatch2/, /shove-groat/, /royal2/, /rub/, /Vice/,
+/muscle-shell/, /Saint-Withold/). The definition drew that line by the
+number of places cited; both models kept drawing it by what the entry
+does. /hatch2/ is the case in point: an inverted phrase (/Take the
+hatch/) with a gloss (/Leap the hatch (or half-door)/), cited at one
+place only.
+
+*Decision.* The kinds of entry are told apart by content, not by the
+number of places:
+- *word gloss*: the entry defines a word (it has a =<def>=, and its lemma
+  is the headword alone);
+- *phrase gloss*: the entry defines a phrase (it has a =<def>=, and its
+  lemma is longer than the headword), whether cited at one place or
+  several;
+- *commentary*: the entry explains a passage without defining it (Dyce's
+  comment, quoted commentators); this replaces /passage note/;
+- *cross-reference*, as before.
+
+Nothing downstream depends on the kind: the annotation export takes any
+entry whose lemma has a single location and attaches it to that Globe
+line.
+
+Follow-up: the exemplars and the conventions (=doc/dyce-exemplars.org=)
+use =type="passageNote"=; they change to the new name, and the
+definitions go into the prompt for the second pilot. The value
+/commentary/ also names the =<cit type="commentary">= of a quoted
+commentator; the two are on different elements, but the name of the
+entry kind is to be settled when the exemplars are revised.
