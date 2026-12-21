@@ -541,12 +541,74 @@ handful of =near=. Report: agreement with the program by class, gate
 failures, Cliff's queue, the cost per entry. Nothing is written to
 =data/= in the pilot; the answers go to =doc/dyce-model/=.
 
+* TODO Dyce: second model pilot, frontier and open-weight models compared
+:PROPERTIES:
+:CUSTOM_ID: p4/dyce-model-pilot-2
+:ASSIGNEES: Claude Code, Cliff
+:SOURCE: chat/2026-12-21
+:DEPENDS: p4/dyce-model-pilot
+:END:
+Follows the first pilot (=doc/dyce-model/report.org=) and the proposal to
+Greg (=reports/proposal-dyce-model-reading.org=). Read
+[[file:forum.org::#p4/dyce-headwords][#p4/dyce-headwords]], "The kinds of entry, by content", and the
+revised =doc/dyce-exemplars.org=.
+
+*1. Fixes to =corpus-tools= =dyce-model=, before any run.*
+- The definitions of the four kinds (by content) go into the prompt.
+- The queue: an entry goes to Cliff when the readers disagree with one
+  another (class, lemma, any Globe target, the type of any =<cit>=), or
+  when a mechanical gate fails. Disagreement with the program is
+  reported, not queued.
+- The Globe gate passes when the words the model reports are at the
+  target and are the quoted words, the lemma, the headword, its gloss,
+  the Cambridge reading, or the headword in a known spelling variant
+  (/neeld/ -> /needles/, /bollen/ -> /woollen/).
+- The final XML is written by the program: the model's markup is applied
+  to the entry's current text, so the P4's words and spacing are kept.
+  An answer whose markup cannot be so applied fails a gate.
+- A field =page_differs= in the answer: where the page differs from the
+  P4 (a word, the order of parts), as a list. Collected in the report.
+
+*2. Other readers.* An OpenAI-compatible client beside the Anthropic one,
+so the same tool can call a hosted endpoint or a local Ollama server.
+Model, endpoint and key are parameters; nothing is hard-coded.
+
+*3. The sample.* 100 entries drawn at random from the 6,124, without the
+74 of the first pilot, stratified by the program's class; the seed and
+the list written to =doc/dyce-model/pilot-2/sample.tsv=. The eight
+exemplars are run too, as a check, and left out of the scores.
+
+*4. The run.* Four readers: =claude-fable-5-2=, =claude-opus-5-5=,
+Qwen3.5-397B-A17B (endpoint as Cliff arranges), and a local Qwen3.5
+(27B or 35B-A3B through Ollama). Answers to
+=doc/dyce-model/pilot-2/<model>/=; nothing in =data/= changes.
+
+*5. The reference set.* A sheet for Cliff, =doc/dyce-model/pilot-2/decide.org=:
+every entry where the four readers disagree, each reading side by side
+with the page crop named. Cliff's decisions go into
+=doc/dyce-model/pilot-2/reference.tsv=, keyed on =id=: =class=, =lemma=,
+=globe= (one target per Shakespeare citation, in order, =work
+act.scene.line=), =cit_types= (in order), =notes=. Where all four agree,
+their reading is taken as the reference, and the report says so.
+
+*6. The report*, for Greg: per reader, accuracy against the reference
+set (class, lemma, Globe target, =<cit>= types), gate failures by gate,
+the queue each arrangement would leave Cliff (each reader alone; Fable
+with Opus; Fable with an open model), tokens and cost per entry
+(hosting included where known), time per entry, and the =page_differs=
+findings.
+
+Done when: the fixes pass their tests (/neeld/, /bollen/, /hatch2/,
+/amesace/); the four runs are complete; =decide.org= is ready. The scores
+follow Cliff's decisions. Before the first paid call, show Cliff the
+prompt for one entry and the sample.
+
 * TODO Dyce: model reading of all entries, and the encoding written
 :PROPERTIES:
 :CUSTOM_ID: p4/dyce-model-run
 :ASSIGNEES: Claude Code, Cliff
 :SOURCE: chat/2026-12-21
-:DEPENDS: p4/dyce-model-pilot
+:DEPENDS: p4/dyce-model-pilot-2
 :END:
 If the pilot holds: run all 6,124 entries, Cliff decides the queue, and
 the accepted encodings are written into the Glossary by the converter

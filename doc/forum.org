@@ -1645,17 +1645,17 @@ number of places:
 - *phrase gloss*: the entry defines a phrase (it has a =<def>=, and its
   lemma is longer than the headword), whether cited at one place or
   several;
-- *commentary*: the entry explains a passage without defining it (Dyce's
-  comment, quoted commentators); this replaces /passage note/;
+- *passage note*: the entry explains a passage without defining it
+  (Dyce's comment, quoted commentators), whether or not its lemma is a
+  phrase;
 - *cross-reference*, as before.
 
 Nothing downstream depends on the kind: the annotation export takes any
 entry whose lemma has a single location and attaches it to that Globe
 line.
 
-Follow-up: the exemplars and the conventions (=doc/dyce-exemplars.org=)
-use =type="passageNote"=; they change to the new name, and the
-definitions go into the prompt for the second pilot. The value
-/commentary/ also names the =<cit type="commentary">= of a quoted
-commentator; the two are on different elements, but the name of the
-entry kind is to be settled when the exemplars are revised.
+The values stay =wordGloss=, =phraseGloss=, =passageNote= and
+=crossReference= (Cliff: keep =passageNote= for now; /commentary/ would
+collide in name with =<cit type="commentary">=). Only the definitions
+change; they go into =doc/dyce-exemplars.org= and into the prompt for
+the second pilot.

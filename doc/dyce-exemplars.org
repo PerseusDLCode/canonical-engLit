@@ -20,8 +20,14 @@ Glossary: 0 errors).
 - *A passage note's location* is the =<bibl>= that follows its lemma
   form. A phrase gloss's lemma has no =<bibl>=; its places are its
   examples.
-- =entryFree/@type=: =wordGloss=, =phraseGloss=, =passageNote=,
-  =crossReference=.
+- =entryFree/@type=, by what the entry does, not by how many places it
+  cites (forum, "The kinds of entry, by content"):
+  - =wordGloss=: defines a word (a =<def>=; the lemma is the headword);
+  - =phraseGloss=: defines a phrase (a =<def>=; the lemma is longer than
+    the headword), at one place or several;
+  - =passageNote=: explains a passage without defining it (Dyce's
+    comment, quoted commentators);
+  - =crossReference=: refers to another entry.
 - =<def>=: Dyce's gloss. A gloss dash stays inside one =<def>=; whether
   what follows it explains or extends the first gloss is not encoded.
 - *Voices.* Unmarked text is Dyce's.
