@@ -455,7 +455,7 @@ Done when: the tests resolve; the =unclear= count and the locators still
 unread are reported; residuals are recorded and the flagged hits are in
 the sheet; =review.tsv= has the new columns and order. =data/= unchanged.
 
-*2. Verdicts read back.* Cliff reviews in AirTable from =review.csv= and
+*2. Verdicts read back.* Cliff reviews in AirTable, importing a CSV made from =review.tsv= (kept outside the repo), and
 exports the reviewed rows to =doc/dyce-headwords/review-checked.tsv=,
 keyed on =id=, with three columns:
 - =verdict=, one of:
